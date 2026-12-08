@@ -4,13 +4,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getProduct, products } from "@/content/products";
-import { href, SITE_NAME } from "@/lib/site";
+import { href } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { Eyebrow } from "@/components/Eyebrow";
-import { CtaBand } from "@/components/CtaBand";
-import { ProductCard, StatusLabel } from "@/components/Cards";
+import { StatusLabel } from "@/components/Cards";
 import { StoreBadges } from "@/components/StoreBadges";
+import { ChipNav } from "@/components/ChipNav";
+import { Phone, ProductIcon, Showcase, TileMosaic } from "@/components/ProductBlocks";
+import { ArrowUpRight } from "@/components/Icons";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -41,124 +42,147 @@ export default async function ProductPage({ params }: Props) {
   const { product } = await load(params);
   const dict = getDictionary();
   const t = dict.products;
-  const more = products.filter((p) => p.slug !== product.slug).slice(0, 3);
+  const others = products.filter((p) => p.slug !== product.slug);
+  const endId = product.stores ? "telecharger" : "lancement";
 
   return (
-    <div>
-      <section className="page-hero">
-        <div className="container">
-          <div className="product-hero">
-            <div className="product-hero__text">
-              <Breadcrumb
-                label={dict.a11y.breadcrumb}
-                items={[
-                  { label: dict.nav.home, href: href() },
-                  { label: dict.nav.products, href: href("/produits") },
-                  { label: product.name },
-                ]}
-              />
-              <span className="product-card__category">{product.category}</span>
-              <h1 className="h1">{product.name}</h1>
-              <p className="lead">{product.tagline}</p>
-              <dl className="facts">
-                <div>
-                  <dt>{dict.common.status}</dt>
-                  <dd>
-                    <StatusLabel status={product.status} dict={dict} />
-                  </dd>
-                </div>
-                <div>
-                  <dt>{dict.common.category}</dt>
-                  <dd>{product.category}</dd>
-                </div>
-                <div>
-                  <dt>{dict.common.owner}</dt>
-                  <dd>{SITE_NAME}</dd>
-                </div>
-              </dl>
-              {product.stores && <StoreBadges stores={product.stores} app={product.name} />}
-              {product.website && (
-                <div className="btn-row">
-                  <a href={product.website} className="btn btn--primary" target="_blank" rel="noopener noreferrer">
-                    Visiter le site de {product.name}
-                  </a>
-                </div>
-              )}
-            </div>
-            <div className="media">
-              <Image src={product.image} alt={product.imageAlt} fill priority sizes="(max-width: 900px) 100vw, 50vw" />
-            </div>
+    <>
+      {/* En-tête centré : icône, nom, accroche, action principale */}
+      <section className="pd-head">
+        <div className="container pd-head__inner">
+          <Breadcrumb
+            label={dict.a11y.breadcrumb}
+            items={[
+              { label: dict.nav.home, href: href() },
+              { label: dict.nav.products, href: href("/produits") },
+              { label: product.name },
+            ]}
+          />
+          <ProductIcon product={product} size={72} />
+          <h1 className="pd-head__title">{product.name}</h1>
+          <p className="pd-head__lead">{product.tagline}</p>
+          <div className="pd-head__meta">
+            <span>{product.category}</span>
+            <StatusLabel status={product.status} dict={dict} />
           </div>
+          {product.stores ? (
+            <StoreBadges stores={product.stores} app={product.name} />
+          ) : (
+            <Link href={href(`/contact?topic=product&product=${product.slug}`)} className="pill pill--filled">
+              {t.launchCta}
+            </Link>
+          )}
         </div>
       </section>
 
-      <section className="section section--surface" aria-labelledby="overview-title">
-        <div className="container">
-          <div className="intro-statement" data-reveal>
-            <Eyebrow>
-              <span id="overview-title">{t.overview}</span>
-            </Eyebrow>
-            <p className="h2" style={{ color: "var(--ink)", fontSize: "clamp(1.5rem, 1.15rem + 1.3vw, 2.25rem)" }}>
-              {product.description}
-            </p>
-          </div>
-        </div>
-      </section>
+      <ChipNav
+        label={t.pageNav}
+        items={[
+          { id: "presentation", label: t.overviewNav },
+          ...product.chapters.map((c) => ({ id: c.id, label: c.nav })),
+          { id: endId, label: product.stores ? t.downloadNav : t.launchNav },
+        ]}
+      />
 
-      <section className="section" aria-labelledby="features-title">
+      {/* Grand visuel */}
+      <div className="pp-visual">
+        <Showcase product={product} priority />
+      </div>
+
+      {/* Présentation */}
+      <section id="presentation" className="pd-intro">
         <div className="container">
-          <div className="section-head" data-reveal>
-            <h2 className="h2" id="features-title">
-              {t.features}
-            </h2>
-          </div>
-          <div className="feature-grid feature-grid--4" data-reveal>
-            {product.features.map((f, i) => (
-              <div className="feature" key={f.title}>
-                <span className="feature__index">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{f.title}</h3>
-                <p className="feature__text">{f.text}</p>
-              </div>
-            ))}
-          </div>
-          <p className="note" style={{ marginTop: 32 }}>
-            {t.note}
+          <p className="pd-intro__text" data-reveal>
+            {product.description}
           </p>
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      {/* Chapitres : texte + capture ou photo, en alternance */}
+      <div className="pd-chapters">
+        {product.chapters.map((c, i) => (
+          <section key={c.id} id={c.id} className={`pd-chapter${i % 2 === 1 ? " pd-chapter--reverse" : ""}`}>
+            <div className="container pd-chapter__inner">
+              <div className={`pd-chapter__visual tone--${c.tone}`} data-reveal>
+                {c.screen ? (
+                  <Phone src={c.screen} alt={c.alt} sizes="(max-width: 860px) 60vw, 320px" />
+                ) : (
+                  c.photo && <Image src={c.photo} alt={c.alt} fill sizes="(max-width: 860px) 100vw, 50vw" />
+                )}
+              </div>
+              <div className="pd-chapter__text" data-reveal>
+                <span className="pd-chapter__label">{c.label}</span>
+                <h2 className="pd-chapter__title">{c.title}</h2>
+                <p className="pd-chapter__lead">{c.text}</p>
+                <ul className="pd-chapter__points">
+                  {c.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      {/* L'essentiel en tuiles pastel */}
+      <section className="pp-product pp-product--alt">
         <div className="container">
-          <CtaBand
-            title={t.interestTitle}
-            text={t.interestText}
-            cta={t.interestCta}
-            href={href(`/contact?topic=product&product=${product.slug}`)}
-          />
+          <div className="pp-product__head" data-reveal>
+            <h2 className="pp-product__title">{t.highlightsTitle}</h2>
+          </div>
+          <TileMosaic product={product} />
         </div>
       </section>
 
-      {more.length > 0 && (
-        <section className="section section--cool" aria-labelledby="more-products">
+      {/* Téléchargement ou lancement */}
+      <section id={endId} className="pd-end">
         <div className="container">
-          <div className="section-head section-head--row" data-reveal>
-            <div>
-              <h2 className="h2" id="more-products">
-                {t.moreTitle}
-              </h2>
-            </div>
-            <Link href={href("/produits")} className="btn btn--secondary">
-              {dict.common.allProducts}
-            </Link>
-          </div>
-          <div className="product-grid">
-            {more.map((p) => (
-              <ProductCard key={p.slug} product={p} dict={dict} />
-            ))}
+          <div className="pd-end__card" style={{ "--g1": product.gradient[0], "--g2": product.gradient[1] } as React.CSSProperties} data-reveal>
+            <ProductIcon product={product} size={64} />
+            {product.stores ? (
+              <>
+                <h2 className="pd-end__title">Télécharge {product.name}</h2>
+                <p className="pd-end__text">{t.downloadText}</p>
+                <StoreBadges stores={product.stores} app={product.name} />
+              </>
+            ) : (
+              <>
+                <h2 className="pd-end__title">{t.launchTitle}</h2>
+                <p className="pd-end__text">{t.launchText}</p>
+                <Link href={href(`/contact?topic=product&product=${product.slug}`)} className="pill pill--filled">
+                  {t.launchCta}
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </section>
+
+      {/* Autres produits */}
+      {others.length > 0 && (
+        <section className="pp-all" aria-labelledby="more-products">
+          <div className="container">
+            <h2 className="pp-all__title" id="more-products">
+              {t.moreTitle}
+            </h2>
+            <div className="pp-all__grid">
+              {others.map((p) => (
+                <Link key={p.slug} href={href(`/produits/${p.slug}`)} className="pp-all__item">
+                  <ProductIcon product={p} size={28} />
+                  <span>{p.name}</span>
+                  <ArrowUpRight size={16} className="pp-all__arrow" />
+                </Link>
+              ))}
+              <Link href={href("/produits")} className="pp-all__item">
+                <span className="pp-all__dot" aria-hidden="true" />
+                <span>{dict.common.allProducts}</span>
+                <ArrowUpRight size={16} className="pp-all__arrow" />
+              </Link>
+            </div>
+          </div>
+        </section>
       )}
-    </div>
+    </>
   );
 }

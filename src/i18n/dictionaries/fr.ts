@@ -194,6 +194,18 @@ export const fr = {
   },
   products: {
     title: "Nos produits",
+    pageTitle: "Des produits utiles, pensés pour le Congo et l’Afrique",
+    allTitle: "Tout le groupe",
+    shortcutsLabel: "Accès rapides",
+    pageNav: "Sur cette page",
+    overviewNav: "Présentation",
+    downloadNav: "Télécharger",
+    downloadText: "Ton profil en deux minutes, et les premières rencontres juste après.",
+    launchNav: "Lancement",
+    launchTitle: "Soyez informé du lancement",
+    launchText: "Laissez-nous vos coordonnées : nous vous écrirons dès l’ouverture de la plateforme.",
+    launchCta: "Être informé",
+    highlightsTitle: "L’essentiel en un coup d’œil",
     eyebrow: "Nos produits",
     heroTitle: "Les produits de GOBLAIRE GROUP.",
     heroLead:
