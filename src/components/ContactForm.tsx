@@ -175,7 +175,7 @@ export function ContactForm({ locale, dict }: { locale: Locale; dict: Dictionary
             {dict.nav.products} <span className="field__optional">({f.optional})</span>
           </label>
           <select id="product" name="product" value={data.product} onChange={(e) => update("product", e.target.value)}>
-            <option value="">—</option>
+            <option value="">{f.productNone}</option>
             {products.map((p) => (
               <option key={p.slug} value={p.slug}>
                 {p.name[locale]}

@@ -347,6 +347,7 @@ export const fr: Dictionary = {
         product: "Intérêt pour un produit",
         press: "Presse",
       },
+      productNone: "Choisir un produit",
       division: "Activité concernée",
       divisionAny: "Groupe / je ne sais pas",
       firstName: "Prénom",

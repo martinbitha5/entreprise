@@ -1,4 +1,4 @@
-# GOBLAIRE GROUP — Site institutionnel officiel
+# GOBLAIRE GROUP : site institutionnel officiel
 
 Site corporate bilingue (anglais par défaut, français) de **GOBLAIRE GROUP** et de ses trois divisions :
 **GOBLAIRE TECH**, **GOBLAIRE TRAVEL** et **GOBLAIRE DIGITAL**.
