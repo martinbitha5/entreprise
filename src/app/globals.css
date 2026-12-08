@@ -3380,6 +3380,8 @@ html {
 .tile__visual--illustration img {
   width: clamp(140px, 16vw, 190px);
   height: auto;
+  /* Les logos d'application prennent la forme d'une icône ; sans effet sur les mascottes détourées. */
+  border-radius: 22%;
 }
 
 .tile__label {
