@@ -225,7 +225,7 @@ export const fr = {
       },
       {
         title: "Fintech",
-        text: "Des infrastructures de paiement sécurisées et des solutions flexibles, dont le mobile money, à commencer par le voyage payable en plusieurs fois.",
+        text: "Des infrastructures de paiement sécurisées et des solutions flexibles, dont le mobile money.",
       },
       {
         title: "Plateformes numériques",

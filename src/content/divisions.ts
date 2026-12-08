@@ -59,7 +59,7 @@ export const divisions: Division[] = [
       },
       {
         title: "Solutions fintech",
-        text: "Parcours de paiement, intégrations mobile money, paiements échelonnés et services financiers conçus autour de la sécurité.",
+        text: "Parcours de paiement, intégrations mobile money et services financiers conçus autour de la sécurité.",
       },
       {
         title: "Plateformes numériques",
@@ -90,12 +90,12 @@ export const divisions: Division[] = [
     color: "#E2742E",
     tagline: "Rapprocher le Congo du monde.",
     summary:
-      "Réservation de vols, services d’agence de voyage, gestion des déplacements et paiement du voyage en plusieurs fois.",
+      "Réservation de vols, services d’agence de voyage et gestion des déplacements, depuis la RDC vers l’Afrique et le monde.",
     intro:
-      "GOBLAIRE TRAVEL est l’activité voyage et mobilité de GOBLAIRE GROUP. Depuis la RDC, elle aide particuliers et organisations à préparer, réserver et payer leurs déplacements en Afrique et dans le monde, en toute clarté et en toute confiance.",
+      "GOBLAIRE TRAVEL est l’activité voyage et mobilité de GOBLAIRE GROUP. Depuis la RDC, elle aide particuliers et organisations à préparer et organiser leurs déplacements en Afrique et dans le monde, en toute clarté et en toute confiance.",
     body: [
-      "Nous associons l’accompagnement personnalisé d’une agence de voyage à la simplicité des outils numériques modernes : réservation de billets d’avion, organisation d’itinéraires et gestion complète des déplacements.",
-      "Nous pensons que le voyage doit être accessible à davantage de familles et de professionnels congolais. C’est pourquoi nous proposons des solutions de paiement en plusieurs fois.",
+      "Nous offrons l’accompagnement personnalisé d’une agence de voyage : réservation de billets d’avion, organisation d’itinéraires et gestion complète des déplacements.",
+      "Nous pensons que le voyage doit être accessible à davantage de familles et de professionnels congolais. C’est pourquoi nous les accompagnons avec des conseils clairs et un suivi attentif à chaque étape.",
     ],
     heroImage: "/images/travel-wing.jpg",
     heroAlt: "L’aile d’un avion au-dessus des nuages au lever du soleil",
@@ -116,16 +116,8 @@ export const divisions: Division[] = [
         text: "Des conseils d’experts pour organiser les voyages, comparer les options et gérer chaque détail.",
       },
       {
-        title: "Services de voyage en ligne",
-        text: "Rechercher, réserver et gérer ses voyages à distance, à tout moment.",
-      },
-      {
         title: "Gestion des déplacements",
         text: "Des déplacements organisés et maîtrisés pour les équipes et les organisations.",
-      },
-      {
-        title: "Paiement flexible du voyage",
-        text: "Des solutions de paiement en plusieurs fois pour mieux planifier et financer son voyage.",
       },
     ],
     highlight: {
