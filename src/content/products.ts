@@ -36,8 +36,8 @@ export const products: Product[] = [
       fr: "Rechercher, comparer et réserver ses vols en quelques étapes claires.",
     },
     description: {
-      en: "A digital platform for booking airline tickets online. It brings flight search, booking and trip management together in one simple, reliable experience, on the web and on mobile.",
-      fr: "Une plateforme numérique de réservation de billets d’avion en ligne. Elle réunit la recherche de vols, la réservation et la gestion du voyage dans une expérience simple et fiable, sur le web comme sur mobile.",
+      en: "A digital platform for booking airline tickets online from the DRC, to destinations across Africa and around the world. It brings flight search, booking and trip management together in one simple, reliable experience, on the web and on mobile.",
+      fr: "Une plateforme numérique de réservation de billets d’avion en ligne depuis la RDC, vers l’Afrique et le monde entier. Elle réunit la recherche de vols, la réservation et la gestion du voyage dans une expérience simple et fiable, sur le web comme sur mobile.",
     },
     features: [
       {
@@ -72,8 +72,8 @@ export const products: Product[] = [
       fr: "Partez maintenant et étalez le coût de votre billet dans le temps.",
     },
     description: {
-      en: "A flexible payment solution, developed with GOBLAIRE TECH, that lets travellers pay for their flights in several installments, with a clear schedule agreed before booking.",
-      fr: "Une solution de paiement flexible, développée avec GOBLAIRE TECH, qui permet de payer ses vols en plusieurs échéances, avec un calendrier clair validé avant la réservation.",
+      en: "A flexible payment solution, developed with GOBLAIRE TECH, that lets travellers in the DRC pay for their flights in several installments, with a clear schedule agreed before booking.",
+      fr: "Une solution de paiement flexible, développée avec GOBLAIRE TECH, qui permet aux voyageurs en RDC de payer ses vols en plusieurs échéances, avec un calendrier clair validé avant la réservation.",
     },
     features: [
       {
@@ -108,13 +108,13 @@ export const products: Product[] = [
       fr: "L’infrastructure de paiement des services numériques du groupe.",
     },
     description: {
-      en: "A fintech foundation designed by GOBLAIRE TECH to power secure online payments, installment plans and financial flows across the group’s products, and eventually for partners.",
-      fr: "Un socle fintech conçu par GOBLAIRE TECH pour sécuriser les paiements en ligne, les paiements échelonnés et les flux financiers des produits du groupe, puis, à terme, de ses partenaires.",
+      en: "A fintech foundation designed by GOBLAIRE TECH to power secure card and mobile money payments, installment plans and financial flows across the group’s products, and eventually for partners.",
+      fr: "Un socle fintech conçu par GOBLAIRE TECH pour sécuriser les paiements par carte et mobile money, les paiements échelonnés et les flux financiers des produits du groupe, puis, à terme, de ses partenaires.",
     },
     features: [
       {
         title: { en: "Online payments", fr: "Paiements en ligne" },
-        text: { en: "Accept payments reliably across web and mobile.", fr: "Encaisser des paiements de façon fiable sur le web et le mobile." },
+        text: { en: "Accept card and mobile money payments across web and mobile.", fr: "Encaisser des paiements par carte et mobile money, sur le web et le mobile." },
       },
       {
         title: { en: "Installment engine", fr: "Moteur d’échéances" },
@@ -214,8 +214,8 @@ export const products: Product[] = [
       fr: "Tout ce qu’il faut à une entreprise pour être vue et choisie en ligne.",
     },
     description: {
-      en: "A complete offer from GOBLAIRE DIGITAL that combines a professional website, digital communication and growth support for businesses building their presence online.",
-      fr: "Une offre complète de GOBLAIRE DIGITAL qui réunit site professionnel, communication digitale et accompagnement à la croissance pour les entreprises qui développent leur présence en ligne.",
+      en: "A complete offer from GOBLAIRE DIGITAL that combines a professional website, digital communication and growth support for Congolese businesses building their presence online.",
+      fr: "Une offre complète de GOBLAIRE DIGITAL qui réunit site professionnel, communication digitale et accompagnement à la croissance pour les entreprises congolaises qui développent leur présence en ligne.",
     },
     features: [
       {

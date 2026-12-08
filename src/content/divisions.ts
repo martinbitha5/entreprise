@@ -43,16 +43,16 @@ export const divisions: Division[] = [
       fr: "Ingénierie logicielle, applications web et mobiles, fintech, intelligence artificielle et technologies d’entreprise.",
     },
     intro: {
-      en: "GOBLAIRE TECH is the technology and software development division of GOBLAIRE GROUP. It designs, builds and operates the group’s digital products, and partners with organisations that want to modernise how they work.",
-      fr: "GOBLAIRE TECH est la division technologie et développement logiciel de GOBLAIRE GROUP. Elle conçoit, développe et exploite les produits numériques du groupe, et accompagne les organisations qui veulent moderniser leur façon de travailler.",
+      en: "GOBLAIRE TECH is the technology and software development division of GOBLAIRE GROUP. It designs, builds and operates the group’s digital products, and partners with Congolese and African organisations that want to modernise how they work.",
+      fr: "GOBLAIRE TECH est la division technologie et développement logiciel de GOBLAIRE GROUP. Elle conçoit, développe et exploite les produits numériques du groupe, et accompagne les organisations congolaises et africaines qui veulent moderniser leur façon de travailler.",
     },
     body: {
       en: [
-        "Our engineers combine product thinking with rigorous software craftsmanship. From the first prototype to large-scale platforms, we build systems that are secure, maintainable and designed to grow.",
+        "Our engineers combine product thinking with rigorous software craftsmanship. From the first prototype to large-scale platforms, we build systems that are secure, maintainable and designed for the realities of the DRC: mobile-first usage, mobile money and varying connectivity.",
         "GOBLAIRE TECH is also the technology backbone of the group: it develops and manages the applications behind GOBLAIRE TRAVEL and GOBLAIRE DIGITAL.",
       ],
       fr: [
-        "Nos ingénieurs associent vision produit et exigence technique. Du premier prototype aux plateformes à grande échelle, nous construisons des systèmes sûrs, maintenables et conçus pour évoluer.",
+        "Nos ingénieurs associent vision produit et exigence technique. Du premier prototype aux plateformes à grande échelle, nous construisons des systèmes sûrs, maintenables et pensés pour les réalités de la RDC : usage d’abord mobile, mobile money et connectivité variable.",
         "GOBLAIRE TECH est aussi le socle technologique du groupe : elle développe et gère les applications de GOBLAIRE TRAVEL et de GOBLAIRE DIGITAL.",
       ],
     },
@@ -86,8 +86,8 @@ export const divisions: Division[] = [
       {
         title: { en: "Fintech solutions", fr: "Solutions fintech" },
         text: {
-          en: "Payment flows, installment plans and financial services built with security at their core.",
-          fr: "Parcours de paiement, paiements échelonnés et services financiers conçus autour de la sécurité.",
+          en: "Payment flows, mobile money integrations, installment plans and financial services built with security at their core.",
+          fr: "Parcours de paiement, intégrations mobile money, paiements échelonnés et services financiers conçus autour de la sécurité.",
         },
       },
       {
@@ -114,8 +114,8 @@ export const divisions: Division[] = [
       {
         title: { en: "Digital transformation", fr: "Transformation numérique" },
         text: {
-          en: "Guidance and delivery for organisations moving their activities into the digital age.",
-          fr: "Conseil et mise en œuvre pour les organisations qui font entrer leurs activités dans l’ère numérique.",
+          en: "Guidance and delivery for Congolese and African organisations moving their activities into the digital age.",
+          fr: "Conseil et mise en œuvre pour les organisations congolaises et africaines qui font entrer leurs activités dans l’ère numérique.",
         },
       },
     ],
@@ -136,25 +136,25 @@ export const divisions: Division[] = [
     name: "GOBLAIRE TRAVEL",
     color: "#E2742E",
     tagline: {
-      en: "Making the world easier to reach.",
-      fr: "Rendre le monde plus facile à atteindre.",
+      en: "Bringing the world closer to the Congo.",
+      fr: "Rapprocher le Congo du monde.",
     },
     summary: {
       en: "Flight booking, travel agency services, travel management and flexible, installment-based travel payments.",
       fr: "Réservation de vols, services d’agence de voyage, gestion des déplacements et paiement du voyage en plusieurs fois.",
     },
     intro: {
-      en: "GOBLAIRE TRAVEL is the travel and mobility division of GOBLAIRE GROUP. It helps individuals and organisations plan, book and pay for their journeys with clarity and confidence.",
-      fr: "GOBLAIRE TRAVEL est la division voyage et mobilité de GOBLAIRE GROUP. Elle aide particuliers et organisations à préparer, réserver et payer leurs déplacements en toute clarté et en toute confiance.",
+      en: "GOBLAIRE TRAVEL is the travel and mobility division of GOBLAIRE GROUP. From the DRC, it helps individuals and organisations plan, book and pay for their journeys across Africa and around the world, with clarity and confidence.",
+      fr: "GOBLAIRE TRAVEL est la division voyage et mobilité de GOBLAIRE GROUP. Depuis la RDC, elle aide particuliers et organisations à préparer, réserver et payer leurs déplacements en Afrique et dans le monde, en toute clarté et en toute confiance.",
     },
     body: {
       en: [
         "We combine the personal attention of a travel agency with the convenience of modern digital tools: airline ticket reservations, itinerary planning and end-to-end travel management.",
-        "We believe travel should be within reach of more people. That is why GOBLAIRE TRAVEL is developing a digital platform that lets customers book flights and pay in installments.",
+        "We believe travel should be within reach of more Congolese families and professionals. That is why GOBLAIRE TRAVEL is developing a digital platform that lets customers book flights and pay in installments.",
       ],
       fr: [
         "Nous associons l’accompagnement personnalisé d’une agence de voyage à la simplicité des outils numériques modernes : réservation de billets d’avion, organisation d’itinéraires et gestion complète des déplacements.",
-        "Nous pensons que le voyage doit être accessible au plus grand nombre. C’est pourquoi GOBLAIRE TRAVEL développe une plateforme numérique permettant de réserver ses vols et de les payer en plusieurs fois.",
+        "Nous pensons que le voyage doit être accessible à davantage de familles et de professionnels congolais. C’est pourquoi GOBLAIRE TRAVEL développe une plateforme numérique permettant de réserver ses vols et de les payer en plusieurs fois.",
       ],
     },
     heroImage: "/images/travel-wing.jpg",
@@ -223,16 +223,16 @@ export const divisions: Division[] = [
     name: "GOBLAIRE DIGITAL",
     color: "#7A4DF5",
     tagline: {
-      en: "Helping businesses grow in a digital world.",
-      fr: "Aider les entreprises à grandir dans un monde numérique.",
+      en: "Helping Congolese businesses grow in a digital world.",
+      fr: "Aider les entreprises congolaises à grandir dans un monde numérique.",
     },
     summary: {
       en: "Digital services, online business solutions, digital communication and experiences that help businesses grow.",
       fr: "Services numériques, solutions pour le commerce en ligne, communication digitale et expériences qui font grandir les entreprises.",
     },
     intro: {
-      en: "GOBLAIRE DIGITAL is the digital services division of GOBLAIRE GROUP. It supports businesses at every stage of their digital development, from building an online presence to designing memorable digital experiences.",
-      fr: "GOBLAIRE DIGITAL est la division services numériques de GOBLAIRE GROUP. Elle accompagne les entreprises à chaque étape de leur développement numérique, de la création d’une présence en ligne à la conception d’expériences digitales marquantes.",
+      en: "GOBLAIRE DIGITAL is the digital services division of GOBLAIRE GROUP. It supports businesses in the DRC and across Africa at every stage of their digital development, from building an online presence to designing memorable digital experiences.",
+      fr: "GOBLAIRE DIGITAL est la division services numériques de GOBLAIRE GROUP. Elle accompagne les entreprises de la RDC et de toute l’Afrique à chaque étape de leur développement numérique, de la création d’une présence en ligne à la conception d’expériences digitales marquantes.",
     },
     body: {
       en: [

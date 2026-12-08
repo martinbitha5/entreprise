@@ -47,6 +47,11 @@ export default async function LocaleLayout({ children, params }: Props) {
     url: `${SITE_URL}/${locale}`,
     logo: `${SITE_URL}/icon.svg`,
     description: dict.meta.description,
+    foundingLocation: { "@type": "Place", name: "Democratic Republic of the Congo" },
+    areaServed: [
+      { "@type": "Country", name: "Democratic Republic of the Congo" },
+      { "@type": "Place", name: "Africa" },
+    ],
     subOrganization: divisions.map((d) => ({
       "@type": "Organization",
       name: d.name,

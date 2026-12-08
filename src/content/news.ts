@@ -20,6 +20,33 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "committed-to-the-development-of-the-drc",
+    date: "2026-12-08",
+    category: "corporate",
+    title: {
+      en: "A Congolese group committed to the development of the DRC",
+      fr: "Un groupe congolais engagé pour le développement de la RDC",
+    },
+    excerpt: {
+      en: "Why GOBLAIRE GROUP was founded in the Democratic Republic of the Congo, and what it intends to contribute.",
+      fr: "Pourquoi GOBLAIRE GROUP est né en République démocratique du Congo, et ce qu’il entend apporter au pays.",
+    },
+    body: {
+      en: [
+        "GOBLAIRE GROUP is a company of the Democratic Republic of the Congo. Its founders believe that technology and digital services can play a decisive role in the development of the country.",
+        "The group intends to contribute in concrete ways: by creating skilled jobs in the DRC, by training young Congolese talent, by helping local businesses go digital, and by making services such as online payments and air travel accessible to more people.",
+        "This ambition starts in the Congo and extends to the rest of Africa, with the goal of building African products and services that can stand alongside the best in the world.",
+      ],
+      fr: [
+        "GOBLAIRE GROUP est une entreprise de la République démocratique du Congo. Ses fondateurs sont convaincus que la technologie et les services numériques peuvent jouer un rôle décisif dans le développement du pays.",
+        "Le groupe entend y contribuer concrètement : en créant des emplois qualifiés en RDC, en formant les jeunes talents congolais, en aidant les entreprises locales à passer au numérique et en rendant accessibles au plus grand nombre des services comme le paiement en ligne et le transport aérien.",
+        "Cette ambition commence au Congo et s’étend au reste de l’Afrique, avec l’objectif de bâtir des produits et services africains capables de rivaliser avec les meilleurs au monde.",
+      ],
+    },
+    image: "/images/team-session.jpg",
+    imageAlt: { en: "A team meeting around a table", fr: "Une équipe réunie autour d’une table" },
+  },
+  {
     slug: "goblaire-group-launches-official-website",
     date: "2026-12-08",
     category: "corporate",
@@ -33,18 +60,18 @@ export const articles: Article[] = [
     },
     body: {
       en: [
-        "GOBLAIRE GROUP today launches its official corporate website. It presents the group’s identity, its ambitions and its three business divisions: GOBLAIRE TECH, GOBLAIRE TRAVEL and GOBLAIRE DIGITAL.",
+        "GOBLAIRE GROUP, a Congolese technology and services group, today launches its official corporate website. It presents the group’s identity, its ambitions for the DRC and Africa, and its three business divisions: GOBLAIRE TECH, GOBLAIRE TRAVEL and GOBLAIRE DIGITAL.",
         "The website is available in English and French and will be the reference source for the group’s announcements, products and career opportunities.",
         "Visitors can also use it to contact the group for business inquiries, partnership proposals and general questions.",
       ],
       fr: [
-        "GOBLAIRE GROUP lance aujourd’hui son site institutionnel officiel. Il présente l’identité du groupe, ses ambitions et ses trois divisions : GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE DIGITAL.",
+        "GOBLAIRE GROUP, groupe congolais de technologies et de services, lance aujourd’hui son site institutionnel officiel. Il présente l’identité du groupe, ses ambitions pour la RDC et l’Afrique, et ses trois divisions : GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE DIGITAL.",
         "Le site est disponible en anglais et en français. Il sera la source de référence pour les annonces, les produits et les opportunités de carrière du groupe.",
         "Les visiteurs peuvent également l’utiliser pour contacter le groupe au sujet de projets professionnels, de partenariats ou de questions générales.",
       ],
     },
-    image: "/images/city-night.jpg",
-    imageAlt: { en: "A city skyline at night", fr: "Une ville illuminée la nuit" },
+    image: "/images/office-bright.jpg",
+    imageAlt: { en: "A bright, modern office", fr: "Un bureau moderne et lumineux" },
   },
   {
     slug: "introducing-our-three-divisions",
@@ -87,12 +114,12 @@ export const articles: Article[] = [
     },
     body: {
       en: [
-        "GOBLAIRE TRAVEL is developing a digital platform that will allow customers to book flights online and pay for them in installments.",
+        "GOBLAIRE TRAVEL is developing a digital platform that will allow customers in the DRC to book flights online and pay for them in installments.",
         "The project is being built with GOBLAIRE TECH, which brings the group’s software engineering and fintech expertise to the platform.",
         "More details about availability will be shared on this website as the project progresses.",
       ],
       fr: [
-        "GOBLAIRE TRAVEL développe une plateforme numérique qui permettra de réserver des vols en ligne et de les payer en plusieurs fois.",
+        "GOBLAIRE TRAVEL développe une plateforme numérique qui permettra aux clients en RDC de réserver des vols en ligne et de les payer en plusieurs fois.",
         "Le projet est mené avec GOBLAIRE TECH, qui apporte à la plateforme l’expertise du groupe en ingénierie logicielle et en fintech.",
         "Les informations sur sa disponibilité seront publiées sur ce site au fil de l’avancement du projet.",
       ],

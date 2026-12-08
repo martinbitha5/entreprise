@@ -2478,3 +2478,73 @@ body[data-menu-open="true"] {
     text-align: center;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Congo identity
+   -------------------------------------------------------------------------- */
+
+.drc-flag {
+  width: 24px;
+  height: 18px;
+  flex: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(14, 17, 22, 0.08);
+}
+
+.drc-flag--lg {
+  width: 48px;
+  height: 36px;
+  border-radius: 3px;
+}
+
+.origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.congo {
+  position: relative;
+  overflow: hidden;
+}
+
+.congo::before {
+  /* Thin band in the flag's colours: sky blue, yellow, red. */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, #007fff 0 70%, #f7d618 70% 76%, #ce1021 76% 94%, #f7d618 94% 100%);
+}
+
+.congo__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 32px clamp(40px, 6vw, 96px);
+  align-items: end;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+.congo__title {
+  display: grid;
+  gap: 24px;
+}
+
+.congo__text {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+
+.congo .feature__index {
+  color: #007fff;
+}
+
+@media (max-width: 900px) {
+  .congo__head {
+    grid-template-columns: 1fr;
+  }
+}

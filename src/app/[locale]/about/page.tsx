@@ -9,6 +9,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/PageHero";
 import { Eyebrow } from "@/components/Eyebrow";
 import { ArrowRight } from "@/components/Icons";
+import { DrcFlag } from "@/components/Flag";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await resolveLocale(params);
@@ -71,6 +72,35 @@ export default async function AboutPage({ params }: LocaleParams) {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Commitment to the DRC */}
+      <section className="section section--dark" id="commitment" aria-labelledby="commitment-title">
+        <div className="container">
+          <div className="congo__head" data-reveal>
+            <div className="congo__title">
+              <p className="eyebrow">
+                <DrcFlag />
+                {t.commitmentEyebrow}
+              </p>
+              <h2 className="h2" id="commitment-title">
+                {t.commitmentTitle}
+              </h2>
+            </div>
+            <p className="lead">{t.commitmentText}</p>
+          </div>
+          <div className="feature-grid feature-grid--4" data-reveal>
+            {dict.commitments.map((c, i) => (
+              <div className="feature" key={c.title}>
+                <span className="feature__index" style={{ color: "#F7D618" }}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3>{c.title}</h3>
+                <p className="feature__text">{c.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

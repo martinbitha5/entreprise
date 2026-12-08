@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { Eyebrow } from "@/components/Eyebrow";
 import { DivisionCard, NewsCard, ProductCard } from "@/components/Cards";
 import { ArrowRight, ArrowUpRight } from "@/components/Icons";
-import { Signature } from "@/components/Logo";
+import { DrcFlag } from "@/components/Flag";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -60,7 +60,7 @@ export default async function HomePage({ params }: Props) {
               />
             </div>
             <p className="hero__caption">
-              <Signature />
+              <DrcFlag />
               {t.heroCaption}
             </p>
           </div>
@@ -84,8 +84,41 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
+      {/* Rooted in the Congo */}
+      <section className="section section--surface congo" aria-labelledby="congo-title">
+        <div className="container">
+          <div className="congo__head" data-reveal>
+            <div className="congo__title">
+              <p className="eyebrow">
+                <DrcFlag />
+                {t.congoEyebrow}
+              </p>
+              <h2 className="h2" id="congo-title">
+                {t.congoTitle}
+              </h2>
+            </div>
+            <div className="congo__text">
+              <p className="lead">{t.congoText}</p>
+              <Link href={href(locale, "/about#commitment")} className="link-arrow">
+                {t.congoCta}
+                <ArrowUpRight />
+              </Link>
+            </div>
+          </div>
+          <div className="feature-grid feature-grid--4" data-reveal>
+            {dict.commitments.map((c, i) => (
+              <div className="feature" key={c.title}>
+                <span className="feature__index">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{c.title}</h3>
+                <p className="feature__text">{c.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Divisions */}
-      <section className="section section--surface" aria-labelledby="divisions-title">
+      <section className="section" aria-labelledby="divisions-title">
         <div className="container">
           <div className="section-head section-head--row" data-reveal>
             <div>
@@ -245,7 +278,7 @@ export default async function HomePage({ params }: Props) {
             </Link>
             <Link href={href(locale, "/contact")} className="duo__panel" data-reveal style={{ "--reveal-delay": "100ms" } as React.CSSProperties}>
               <div className="duo__bg">
-                <Image src="/images/city-skyline.jpg" alt="" fill sizes="(max-width: 860px) 100vw, 50vw" />
+                <Image src="/images/team-office.jpg" alt="" fill sizes="(max-width: 860px) 100vw, 50vw" />
               </div>
               <div className="duo__content">
                 <h2>{t.contactTitle}</h2>

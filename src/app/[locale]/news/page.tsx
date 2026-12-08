@@ -13,7 +13,7 @@ import { ArrowRight } from "@/components/Icons";
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const t = getDictionary(locale).news;
-  return pageMetadata({ locale, path: "/news", title: t.title, description: t.heroLead, image: "/images/city-night.jpg" });
+  return pageMetadata({ locale, path: "/news", title: t.title, description: t.heroLead, image: "/images/team-session.jpg" });
 }
 
 export default async function NewsPage({ params }: LocaleParams) {

@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 export const fr: Dictionary = {
   meta: {
     description:
-      "GOBLAIRE GROUP est un groupe international de technologies et de services qui réunit trois activités : GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE DIGITAL.",
+      "GOBLAIRE GROUP est un groupe congolais de technologies et de services engagé pour le développement de la République démocratique du Congo et de l’Afrique, à travers trois activités : GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE DIGITAL.",
   },
   a11y: {
     skip: "Aller au contenu",
@@ -55,7 +55,8 @@ export const fr: Dictionary = {
     insights: "Perspectives",
   },
   footer: {
-    tagline: "Un groupe international de technologies et de services.",
+    tagline: "Un groupe congolais de technologies et de services, engagé pour le développement de la RDC et de l’Afrique.",
+    country: "République démocratique du Congo",
     groupTitle: "Le groupe",
     businessesTitle: "Nos activités",
     exploreTitle: "Explorer",
@@ -68,18 +69,23 @@ export const fr: Dictionary = {
     rights: "Tous droits réservés.",
   },
   home: {
-    title: "Technologies et services pour un monde connecté",
-    eyebrow: "GOBLAIRE GROUP",
-    heroTitle: "Construire la technologie qui fait avancer le monde.",
+    title: "Technologies et services pour le Congo et l’Afrique",
+    eyebrow: "GOBLAIRE GROUP · République démocratique du Congo",
+    heroTitle: "Construire la technologie qui fait avancer le Congo et l’Afrique.",
     heroLead:
-      "GOBLAIRE GROUP est un groupe international de technologies et de services. À travers nos trois activités, nous concevons des logiciels, nous connectons les voyageurs et nous aidons les entreprises à grandir dans un monde numérique.",
+      "GOBLAIRE GROUP est un groupe congolais de technologies et de services. À travers nos trois activités, nous concevons des logiciels, nous connectons les voyageurs et nous aidons les entreprises de la République démocratique du Congo et de toute l’Afrique à grandir dans un monde numérique.",
     heroPrimary: "Découvrir nos activités",
     heroSecondary: "À propos du groupe",
-    heroCaption: "Un groupe. Trois activités. Une ambition commune.",
+    heroCaption: "Né en RDC. Pensé pour l’Afrique.",
     introEyebrow: "Qui sommes-nous",
     introTitle: "Une marque mère. Trois activités unies par la même exigence d’excellence.",
     introText:
-      "GOBLAIRE GROUP est la société mère. GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE DIGITAL sont ses divisions : chacune possède son expertise, toutes partagent les mêmes valeurs et le même engagement envers la qualité.",
+      "Né en République démocratique du Congo, GOBLAIRE GROUP est la société mère. GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE DIGITAL sont ses divisions : chacune possède son expertise, toutes partagent les mêmes valeurs et le même engagement envers la qualité.",
+    congoEyebrow: "Ancré au Congo",
+    congoTitle: "Un groupe congolais engagé pour le développement de la RDC.",
+    congoText:
+      "GOBLAIRE GROUP est né en République démocratique du Congo. Nous sommes convaincus que la technologie et les services numériques sont de puissants moteurs de développement. Nous voulons contribuer à la croissance de notre pays en créant des emplois, en développant les compétences et en proposant des services pensés pour les réalités congolaises, puis porter cette ambition dans toute l’Afrique.",
+    congoCta: "Notre engagement pour la RDC",
     divisionsTitle: "Nos activités",
     divisionsLead: "Trois expertises complémentaires, un groupe connecté.",
     missionEyebrow: "Notre mission",
@@ -89,14 +95,14 @@ export const fr: Dictionary = {
     missionTravel: "le voyage",
     missionAnd: "et",
     missionDigital: "les services numériques",
-    missionEnd: "plus simples, plus fiables et accessibles à tous.",
+    missionEnd: "plus simples, plus fiables et accessibles à tous, au Congo et partout en Afrique.",
     productsEyebrow: "Innovations à la une",
     productsTitle: "Produits et plateformes en préparation",
-    productsLead: "Un aperçu des applications et plateformes développées par nos équipes au sein du groupe.",
+    productsLead: "Les applications et plateformes que nos équipes développent pour la RDC et l’Afrique.",
     innovationEyebrow: "Innovation",
     innovationTitle: "Innover avec un objectif.",
     innovationText:
-      "Nous investissons dans l’intelligence artificielle, la fintech et les plateformes numériques, non pour elles-mêmes, mais pour résoudre de vrais problèmes pour les personnes et les entreprises que nous servons.",
+      "Nous investissons dans l’intelligence artificielle, la fintech et les plateformes numériques, non pour elles-mêmes, mais pour résoudre de vrais problèmes pour les personnes et les entreprises du Congo et de toute l’Afrique.",
     innovationCta: "Notre approche de l’innovation",
     valuesEyebrow: "Ce qui nous anime",
     valuesTitle: "Les principes qui guident tout ce que nous faisons",
@@ -104,12 +110,18 @@ export const fr: Dictionary = {
     newsTitle: "Les dernières nouvelles de GOBLAIRE GROUP",
     careersTitle: "Construisez la suite avec nous.",
     careersText:
-      "Nous recherchons des personnes curieuses et exigeantes qui veulent façonner la technologie, le voyage et les services numériques.",
+      "Nous recherchons des personnes curieuses et exigeantes, en RDC et dans la diaspora, qui veulent construire le Congo de demain.",
     careersCta: "Découvrir les carrières",
     contactTitle: "Travaillons ensemble.",
     contactText: "Projets, partenariats ou questions générales : nos équipes seront ravies d’échanger avec vous.",
     contactCta: "Nous contacter",
   },
+  commitments: [
+    { title: "Talents congolais", text: "Former et employer en RDC les ingénieurs, conseillers et créateurs de demain." },
+    { title: "Inclusion numérique", text: "Rendre les services numériques, les paiements et le voyage accessibles à plus de Congolais." },
+    { title: "Entreprises locales", text: "Aider les entreprises congolaises à se moderniser, à grandir et à conquérir de nouveaux marchés." },
+    { title: "Connectés à l’Afrique", text: "Créer des ponts entre la RDC, le continent africain et le reste du monde." },
+  ],
   values: [
     {
       title: "Innovation",
@@ -132,31 +144,35 @@ export const fr: Dictionary = {
       text: "Nous partons des besoins réels des personnes et concevons autour d’eux.",
     },
     {
-      title: "Ambition internationale",
-      text: "Nous pensons à l’échelle mondiale et créons des produits et services faits pour voyager.",
+      title: "Ambition africaine",
+      text: "Fiers d’être congolais, nous créons des produits et services pensés pour l’Afrique et ouverts sur le monde.",
     },
   ],
   about: {
     title: "Qui sommes-nous",
     eyebrow: "À propos de GOBLAIRE GROUP",
-    heroTitle: "Un groupe international fondé sur la technologie et le service.",
+    heroTitle: "Un groupe congolais qui construit l’avenir numérique de l’Afrique.",
     heroLead:
-      "GOBLAIRE GROUP réunit des activités complémentaires dans la technologie, le voyage et les services numériques, unies par une même identité et une même ambition.",
+      "Né en République démocratique du Congo, GOBLAIRE GROUP réunit des activités complémentaires dans la technologie, le voyage et les services numériques, unies par une même identité et une même ambition : contribuer au développement de la RDC et de l’Afrique.",
     whoEyebrow: "Qui sommes-nous",
     whoTitle: "Une marque mère, trois activités.",
     whoText: [
-      "GOBLAIRE GROUP est la marque mère de trois divisions : GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE DIGITAL.",
+      "GOBLAIRE GROUP est une entreprise congolaise et la marque mère de trois divisions : GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE DIGITAL.",
       "Chaque division dispose de sa propre expertise, de ses clients et de ses équipes. Ensemble, elles partagent une culture, des valeurs et un socle technologique communs.",
     ],
     structureTitle: "Organisation du groupe",
     structureParent: "Société mère",
     visionEyebrow: "Notre vision",
     visionTitle:
-      "Un monde où la technologie simplifie le quotidien, et où les opportunités sont à la portée de chacun.",
+      "Un Congo et une Afrique où la technologie simplifie le quotidien, et où les opportunités sont à la portée de chacun.",
     missionEyebrow: "Notre mission",
-    missionTitle: "Concevoir des technologies et des services fiables qui aident chacun à voyager, travailler et grandir.",
+    missionTitle: "Contribuer au développement de la RDC avec des technologies et des services fiables qui aident chacun à voyager, travailler et grandir.",
     missionText:
-      "Nous développons des logiciels, des plateformes et des services utiles, sûrs et accessibles, pour les particuliers comme pour les organisations de toutes tailles.",
+      "Nous développons des logiciels, des plateformes et des services utiles, sûrs et accessibles, pour les particuliers et les organisations du Congo et de toute l’Afrique.",
+    commitmentEyebrow: "Notre engagement pour la RDC",
+    commitmentTitle: "Contribuer au développement de la République.",
+    commitmentText:
+      "GOBLAIRE GROUP est une entreprise de la République démocratique du Congo. Notre croissance doit profiter au pays : par les emplois que nous créons, les compétences que nous développons, les entreprises que nous accompagnons et les services que nous rendons accessibles.",
     valuesEyebrow: "Nos valeurs",
     valuesTitle: "Ce que nous défendons",
     innovationEyebrow: "Notre approche de l’innovation",
@@ -165,13 +181,13 @@ export const fr: Dictionary = {
       "Chez GOBLAIRE, l’innovation est concrète. Nous écoutons d’abord, prototypons vite, testons avec de vrais utilisateurs et affinons. Sécurité, confidentialité et fiabilité sont intégrées dès le premier jour.",
     innovationCta: "Découvrir notre approche de l’innovation",
     ambitionEyebrow: "Notre ambition à long terme",
-    ambitionTitle: "Devenir un groupe international de référence dans les technologies et les services.",
+    ambitionTitle: "Devenir un groupe de référence dans les technologies et les services, en RDC et dans toute l’Afrique.",
     ambitionText:
-      "Nous construisons GOBLAIRE GROUP dans la durée : des activités solides, des produits utilisés au quotidien et des équipes capables de rivaliser avec les meilleures, partout où se trouvent nos clients.",
+      "Nous construisons GOBLAIRE GROUP dans la durée : des activités solides ancrées au Congo, des produits utilisés au quotidien et des équipes capables de rivaliser avec les meilleures, sur le continent et au-delà.",
     ambitionPoints: [
-      { title: "Développer nos activités", text: "Faire de chaque division une référence dans son domaine." },
-      { title: "Lancer des produits durables", text: "Proposer des plateformes utiles sur plusieurs marchés." },
-      { title: "Grandir à l’international", text: "Servir clients et partenaires au-delà des frontières." },
+      { title: "Être leader en RDC", text: "Faire de chaque division une référence dans son domaine au Congo." },
+      { title: "Grandir en Afrique", text: "Porter nos produits et services sur d’autres marchés africains." },
+      { title: "Relier l’Afrique au monde", text: "Ouvrir le continent à de nouveaux partenaires, voyageurs et opportunités." },
     ],
   },
   businesses: {
@@ -179,7 +195,7 @@ export const fr: Dictionary = {
     eyebrow: "Nos activités",
     heroTitle: "Trois activités. Un seul groupe.",
     heroLead:
-      "GOBLAIRE GROUP opère à travers trois divisions distinctes. Chacune a son domaine et son identité, et bénéficie de la force du groupe.",
+      "Ancré en République démocratique du Congo, GOBLAIRE GROUP opère à travers trois divisions distinctes. Chacune a son domaine et son identité, et bénéficie de la force du groupe.",
     discover: "Découvrir",
     otherTitle: "Les autres activités GOBLAIRE",
     contactTitle: "Envie de travailler avec",
@@ -191,7 +207,7 @@ export const fr: Dictionary = {
     eyebrow: "Nos produits",
     heroTitle: "Applications, logiciels et plateformes conçus par GOBLAIRE.",
     heroLead:
-      "Nos équipes conçoivent et développent des produits numériques dans la technologie, le voyage et les services numériques. Découvrez ce sur quoi nous travaillons.",
+      "Nos équipes conçoivent et développent des produits numériques pour la RDC et l’Afrique, dans la technologie, le voyage et les services numériques. Découvrez ce sur quoi nous travaillons.",
     filterLabel: "Filtrer par activité",
     filterAll: "Tous",
     countOne: "produit",
@@ -211,7 +227,7 @@ export const fr: Dictionary = {
     eyebrow: "Innovation",
     heroTitle: "La technologie au service d’un progrès réel.",
     heroLead:
-      "L’innovation est au cœur de GOBLAIRE GROUP. Nous associons technologies émergentes et ingénierie solide pour créer des produits et des services durables.",
+      "L’innovation est au cœur de GOBLAIRE GROUP. Nous associons technologies émergentes et ingénierie solide pour créer des produits et des services durables, pensés pour les réalités du Congo et de l’Afrique.",
     areasEyebrow: "Nos domaines d’investissement",
     areasTitle: "Nos domaines d’innovation",
     areas: [
@@ -221,7 +237,7 @@ export const fr: Dictionary = {
       },
       {
         title: "Fintech",
-        text: "Des infrastructures de paiement sécurisées et des solutions flexibles, à commencer par le voyage payable en plusieurs fois.",
+        text: "Des infrastructures de paiement sécurisées et des solutions flexibles, dont le mobile money, à commencer par le voyage payable en plusieurs fois.",
       },
       {
         title: "Plateformes numériques",
@@ -251,22 +267,22 @@ export const fr: Dictionary = {
     transformationEyebrow: "Transformation numérique",
     transformationTitle: "Nous appliquons la même rigueur à la transformation de nos clients.",
     transformationText:
-      "Avec GOBLAIRE TECH et GOBLAIRE DIGITAL, nous aidons les organisations à faire passer leurs activités en ligne, à connecter leurs systèmes et à offrir de meilleures expériences numériques à leurs clients.",
+      "Avec GOBLAIRE TECH et GOBLAIRE DIGITAL, nous aidons les organisations congolaises et africaines à faire passer leurs activités en ligne, à connecter leurs systèmes et à offrir de meilleures expériences numériques à leurs clients.",
     transformationCta: "Échanger avec nos équipes",
   },
   careers: {
     title: "Carrières",
     eyebrow: "Carrières",
-    heroTitle: "Façonnez l’avenir de la technologie, du voyage et des services numériques.",
+    heroTitle: "Construisez l’avenir de la technologie, du voyage et des services numériques au Congo.",
     heroLead:
-      "GOBLAIRE GROUP grandit. Nous formons des équipes de personnes talentueuses et curieuses qui veulent que leur travail change vraiment les choses.",
+      "GOBLAIRE GROUP grandit. Nous formons des équipes de talents congolais et africains, en RDC et dans la diaspora, qui veulent que leur travail contribue au développement du pays.",
     whyEyebrow: "Pourquoi GOBLAIRE",
     whyTitle: "Pourquoi nous rejoindre",
     why: [
       { title: "Un travail qui a du sens", text: "Créer des produits et services utilisés au quotidien." },
       { title: "De la place pour grandir", text: "Prendre des responsabilités tôt et apprendre aux côtés d’équipes expérimentées." },
       { title: "Trois activités, de nombreux parcours", text: "Évoluer dans la technologie, le voyage ou les services numériques." },
-      { title: "Une vision internationale", text: "Rejoindre un groupe conçu dès l’origine pour grandir au-delà des frontières." },
+      { title: "Bâtir le Congo de demain", text: "Contribuer par votre travail au développement de la RDC et de l’Afrique." },
     ],
     areasEyebrow: "Domaines d’expertise",
     areasTitle: "Là où vous pourriez avoir un impact",

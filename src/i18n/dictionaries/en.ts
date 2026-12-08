@@ -1,7 +1,7 @@
 export const en = {
   meta: {
     description:
-      "GOBLAIRE GROUP is an international technology and services group bringing together three businesses: GOBLAIRE TECH, GOBLAIRE TRAVEL and GOBLAIRE DIGITAL.",
+      "GOBLAIRE GROUP is a Congolese technology and services group committed to the development of the Democratic Republic of the Congo and Africa, through three businesses: GOBLAIRE TECH, GOBLAIRE TRAVEL and GOBLAIRE DIGITAL.",
   },
   a11y: {
     skip: "Skip to content",
@@ -53,7 +53,8 @@ export const en = {
     insights: "Insights",
   },
   footer: {
-    tagline: "An international technology and services group.",
+    tagline: "A Congolese technology and services group, committed to the development of the DRC and Africa.",
+    country: "Democratic Republic of the Congo",
     groupTitle: "The group",
     businessesTitle: "Our businesses",
     exploreTitle: "Explore",
@@ -66,18 +67,23 @@ export const en = {
     rights: "All rights reserved.",
   },
   home: {
-    title: "Technology and services for a connected world",
-    eyebrow: "GOBLAIRE GROUP",
-    heroTitle: "Building technology that moves the world forward.",
+    title: "Technology and services for the Congo and Africa",
+    eyebrow: "GOBLAIRE GROUP · Democratic Republic of the Congo",
+    heroTitle: "Building the technology that moves Congo and Africa forward.",
     heroLead:
-      "GOBLAIRE GROUP is an international technology and services group. Through our three businesses we build software, connect travellers and help companies grow in a digital world.",
+      "GOBLAIRE GROUP is a Congolese technology and services group. Through our three businesses, we build software, connect travellers and help businesses in the Democratic Republic of the Congo and across Africa grow in a digital world.",
     heroPrimary: "Discover our businesses",
     heroSecondary: "About the group",
-    heroCaption: "One group. Three businesses. A shared ambition.",
+    heroCaption: "Born in the DRC. Built for Africa.",
     introEyebrow: "Who we are",
     introTitle: "One parent brand. Three businesses with a single standard of excellence.",
     introText:
-      "GOBLAIRE GROUP is the parent company. GOBLAIRE TECH, GOBLAIRE TRAVEL and GOBLAIRE DIGITAL are its business divisions, each with its own expertise, all sharing the same values and the same commitment to quality.",
+      "Born in the Democratic Republic of the Congo, GOBLAIRE GROUP is the parent company. GOBLAIRE TECH, GOBLAIRE TRAVEL and GOBLAIRE DIGITAL are its business divisions, each with its own expertise, all sharing the same values and the same commitment to quality.",
+    congoEyebrow: "Rooted in the Congo",
+    congoTitle: "A Congolese group committed to the development of the DRC.",
+    congoText:
+      "GOBLAIRE GROUP was born in the Democratic Republic of the Congo. We believe technology and digital services are powerful drivers of development. We want to contribute to the growth of our country by creating jobs, building skills and offering services designed for Congolese realities, then take this ambition across Africa.",
+    congoCta: "Our commitment to the DRC",
     divisionsTitle: "Our businesses",
     divisionsLead: "Three complementary areas of expertise, one connected group.",
     missionEyebrow: "Our mission",
@@ -87,26 +93,32 @@ export const en = {
     missionTravel: "travel",
     missionAnd: "and",
     missionDigital: "digital services",
-    missionEnd: "simpler, more reliable and accessible to everyone.",
+    missionEnd: "simpler, more reliable and accessible to everyone, in the Congo and across Africa.",
     productsEyebrow: "Featured innovations",
     productsTitle: "Products and platforms in the making",
-    productsLead: "A look at the applications and platforms our teams are developing across the group.",
+    productsLead: "Applications and platforms our teams are developing for the DRC and Africa.",
     innovationEyebrow: "Innovation",
     innovationTitle: "Innovation with a purpose.",
     innovationText:
-      "We invest in artificial intelligence, fintech and digital platforms, not for their own sake, but to solve real problems for the people and businesses we serve.",
+      "We invest in artificial intelligence, fintech and digital platforms, not for their own sake, but to solve real problems for people and businesses in the Congo and across Africa.",
     innovationCta: "Our approach to innovation",
     valuesEyebrow: "What drives us",
     valuesTitle: "The principles behind everything we do",
     newsEyebrow: "News & insights",
     newsTitle: "Latest from GOBLAIRE GROUP",
     careersTitle: "Build what comes next with us.",
-    careersText: "We are looking for curious, demanding people who want to shape technology, travel and digital services.",
+    careersText: "We are looking for curious, demanding people, in the DRC and in the diaspora, who want to build the Congo of tomorrow.",
     careersCta: "Explore careers",
     contactTitle: "Let’s work together.",
     contactText: "Business inquiries, partnerships or general questions: our teams will be glad to hear from you.",
     contactCta: "Contact us",
   },
+  commitments: [
+    { title: "Congolese talent", text: "Train and employ the engineers, advisers and creators of tomorrow, in the DRC." },
+    { title: "Digital inclusion", text: "Make digital services, payments and travel accessible to more Congolese people." },
+    { title: "Local businesses", text: "Help Congolese companies modernise, grow and reach new markets." },
+    { title: "Connected to Africa", text: "Build bridges between the DRC, the African continent and the rest of the world." },
+  ],
   values: [
     {
       title: "Innovation",
@@ -129,30 +141,34 @@ export const en = {
       text: "We start from people’s real needs and design around them.",
     },
     {
-      title: "International ambition",
-      text: "We think globally and build products and services made to travel.",
+      title: "African ambition",
+      text: "Proudly Congolese, we build products and services made for Africa and open to the world.",
     },
   ],
   about: {
     title: "About us",
     eyebrow: "About GOBLAIRE GROUP",
-    heroTitle: "An international group built on technology and service.",
+    heroTitle: "A Congolese group building Africa’s digital future.",
     heroLead:
-      "GOBLAIRE GROUP brings together complementary businesses in technology, travel and digital services, united by one identity and one ambition.",
+      "Born in the Democratic Republic of the Congo, GOBLAIRE GROUP brings together complementary businesses in technology, travel and digital services, united by one identity and one ambition: to contribute to the development of the DRC and of Africa.",
     whoEyebrow: "Who we are",
     whoTitle: "A parent brand with three businesses.",
     whoText: [
-      "GOBLAIRE GROUP is the parent corporate brand of three business divisions: GOBLAIRE TECH, GOBLAIRE TRAVEL and GOBLAIRE DIGITAL.",
+      "GOBLAIRE GROUP is a Congolese company and the parent brand of three business divisions: GOBLAIRE TECH, GOBLAIRE TRAVEL and GOBLAIRE DIGITAL.",
       "Each division has its own expertise, customers and teams. Together, they share a common culture, common values and a common technology foundation.",
     ],
     structureTitle: "Group structure",
     structureParent: "Parent company",
     visionEyebrow: "Our vision",
-    visionTitle: "A world where technology makes everyday life simpler, and where opportunity is within reach of everyone.",
+    visionTitle: "A Congo and an Africa where technology makes everyday life simpler, and where opportunity is within reach of everyone.",
     missionEyebrow: "Our mission",
-    missionTitle: "To design reliable technology and services that help people travel, work and grow.",
+    missionTitle: "To contribute to the development of the DRC with reliable technology and services that help people travel, work and grow.",
     missionText:
-      "We build software, platforms and services that are useful, secure and accessible, for individuals and for organisations of every size.",
+      "We build software, platforms and services that are useful, secure and accessible, for individuals and organisations in the Congo and across Africa.",
+    commitmentEyebrow: "Our commitment to the DRC",
+    commitmentTitle: "Contributing to the development of the Republic.",
+    commitmentText:
+      "GOBLAIRE GROUP is a company of the Democratic Republic of the Congo. Our growth is meant to benefit the country: through the jobs we create, the skills we develop, the businesses we support and the services we make accessible.",
     valuesEyebrow: "Our values",
     valuesTitle: "What we stand for",
     innovationEyebrow: "Our approach to innovation",
@@ -161,13 +177,13 @@ export const en = {
       "Innovation at GOBLAIRE is practical. We listen first, prototype quickly, test with real users and refine. Security, privacy and reliability are designed in from day one.",
     innovationCta: "Discover our innovation approach",
     ambitionEyebrow: "Our long-term ambition",
-    ambitionTitle: "To become a reference international group in technology and services.",
+    ambitionTitle: "To become a reference group in technology and services, in the DRC and across Africa.",
     ambitionText:
-      "We are building GOBLAIRE GROUP for the long term: strong businesses, products used every day, and teams able to compete with the best, wherever our customers are.",
+      "We are building GOBLAIRE GROUP for the long term: strong businesses rooted in the Congo, products used every day, and teams able to compete with the best on the continent and beyond.",
     ambitionPoints: [
-      { title: "Grow our businesses", text: "Develop each division into a leader in its field." },
-      { title: "Launch lasting products", text: "Bring useful platforms to customers across markets." },
-      { title: "Expand internationally", text: "Serve customers and partners across borders." },
+      { title: "Lead in the DRC", text: "Make each division a reference in its field in the Congo." },
+      { title: "Expand across Africa", text: "Take our products and services to other African markets." },
+      { title: "Connect Africa to the world", text: "Open the continent to new partners, travellers and opportunities." },
     ],
   },
   businesses: {
@@ -175,7 +191,7 @@ export const en = {
     eyebrow: "Our businesses",
     heroTitle: "Three businesses. One group.",
     heroLead:
-      "GOBLAIRE GROUP operates through three distinct business units. Each one has its own focus and identity, and benefits from the strength of the group.",
+      "Rooted in the Democratic Republic of the Congo, GOBLAIRE GROUP operates through three distinct business units. Each one has its own focus and identity, and benefits from the strength of the group.",
     discover: "Discover",
     otherTitle: "Other GOBLAIRE businesses",
     contactTitle: "Interested in working with",
@@ -187,7 +203,7 @@ export const en = {
     eyebrow: "Our products",
     heroTitle: "Applications, software and platforms built by GOBLAIRE.",
     heroLead:
-      "Our teams design and develop digital products across technology, travel and digital services. Discover what we are working on.",
+      "Our teams design and develop digital products for the DRC and Africa, across technology, travel and digital services. Discover what we are working on.",
     filterLabel: "Filter by business",
     filterAll: "All",
     countOne: "product",
@@ -206,7 +222,7 @@ export const en = {
     eyebrow: "Innovation",
     heroTitle: "Technology in service of real progress.",
     heroLead:
-      "Innovation is at the heart of GOBLAIRE GROUP. We combine emerging technologies with solid engineering to create products and services that last.",
+      "Innovation is at the heart of GOBLAIRE GROUP. We combine emerging technologies with solid engineering to create lasting products and services, designed for the realities of the Congo and Africa.",
     areasEyebrow: "Where we invest",
     areasTitle: "Our areas of innovation",
     areas: [
@@ -216,7 +232,7 @@ export const en = {
       },
       {
         title: "Fintech",
-        text: "Secure payment infrastructure and flexible payment solutions, starting with travel paid in installments.",
+        text: "Secure payment infrastructure and flexible solutions, including mobile money, starting with travel paid in installments.",
       },
       {
         title: "Digital platforms",
@@ -246,22 +262,22 @@ export const en = {
     transformationEyebrow: "Digital transformation",
     transformationTitle: "We apply the same discipline to our clients’ transformation.",
     transformationText:
-      "Through GOBLAIRE TECH and GOBLAIRE DIGITAL, we help organisations move their activities online, connect their systems and offer better digital experiences to their customers.",
+      "Through GOBLAIRE TECH and GOBLAIRE DIGITAL, we help Congolese and African organisations move their activities online, connect their systems and offer better digital experiences to their customers.",
     transformationCta: "Talk to our teams",
   },
   careers: {
     title: "Careers",
     eyebrow: "Careers",
-    heroTitle: "Shape the future of technology, travel and digital services.",
+    heroTitle: "Build the future of technology, travel and digital services in the Congo.",
     heroLead:
-      "GOBLAIRE GROUP is growing. We are building teams of talented, curious people who want their work to make a real difference.",
+      "GOBLAIRE GROUP is growing. We are building teams of talented Congolese and African people, in the DRC and in the diaspora, who want their work to contribute to the development of the country.",
     whyEyebrow: "Why GOBLAIRE",
     whyTitle: "Why join us",
     why: [
       { title: "Meaningful work", text: "Build products and services that people use in their daily lives." },
       { title: "Room to grow", text: "Take on responsibility early and learn alongside experienced teams." },
       { title: "Three businesses, many paths", text: "Explore careers across technology, travel and digital services." },
-      { title: "International outlook", text: "Join a group designed from the start to grow across borders." },
+      { title: "Build the Congo of tomorrow", text: "Contribute through your work to the development of the DRC and of Africa." },
     ],
     areasEyebrow: "Areas of expertise",
     areasTitle: "Where you could make an impact",

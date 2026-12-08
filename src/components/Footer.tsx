@@ -5,6 +5,7 @@ import { divisions } from "@/content/divisions";
 import { href, SITE_NAME } from "@/lib/site";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { DrcFlag } from "./Flag";
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { nav, footer } = dict;
@@ -55,6 +56,10 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               <Logo />
             </Link>
             <p>{footer.tagline}</p>
+            <p className="origin">
+              <DrcFlag />
+              {footer.country}
+            </p>
           </div>
           {columns.map((col) => (
             <div key={col.title}>
