@@ -10,6 +10,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { Eyebrow } from "@/components/Eyebrow";
 import { CtaBand } from "@/components/CtaBand";
 import { ProductCard, StatusLabel } from "@/components/Cards";
+import { StoreBadges } from "@/components/StoreBadges";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -75,6 +76,14 @@ export default async function ProductPage({ params }: Props) {
                   <dd>{SITE_NAME}</dd>
                 </div>
               </dl>
+              {product.stores && <StoreBadges stores={product.stores} app={product.name} />}
+              {product.website && (
+                <div className="btn-row">
+                  <a href={product.website} className="btn btn--primary" target="_blank" rel="noopener noreferrer">
+                    Visiter le site de {product.name}
+                  </a>
+                </div>
+              )}
             </div>
             <div className="media">
               <Image src={product.image} alt={product.imageAlt} fill priority sizes="(max-width: 900px) 100vw, 50vw" />

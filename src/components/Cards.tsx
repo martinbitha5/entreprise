@@ -70,6 +70,8 @@ export function NewsCard({ article, dict, delay = 0 }: { article: Article; dict:
   return (
     <Link
       href={href(`/actualites/${article.slug}`)}
+      target="_blank"
+      rel="noopener noreferrer"
       className="news-card card-link"
       style={{ "--reveal-delay": `${delay}ms` } as CSSVars}
       data-reveal

@@ -3,7 +3,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { getDictionary } from "@/i18n/dictionaries";
 import { divisions } from "@/content/divisions";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { HEADQUARTERS, SITE_NAME, SITE_URL } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/Reveal";
@@ -31,6 +31,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     url: SITE_URL,
     logo: `${SITE_URL}/icon.svg`,
     description: dict.meta.description,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: `${HEADQUARTERS.street}, ${HEADQUARTERS.building}`,
+      addressLocality: HEADQUARTERS.city,
+      addressCountry: "CD",
+    },
     foundingLocation: { "@type": "Place", name: "République démocratique du Congo" },
     areaServed: [
       { "@type": "Country", name: "République démocratique du Congo" },

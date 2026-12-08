@@ -30,12 +30,3 @@ export function Logo() {
   );
 }
 
-export function Signature({ large = false }: { large?: boolean }) {
-  return (
-    <span className={large ? "signature signature--lg" : "signature"} aria-hidden="true">
-      <span />
-      <span />
-      <span />
-    </span>
-  );
-}

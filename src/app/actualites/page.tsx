@@ -31,7 +31,10 @@ export default function NewsPage() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
           {lead && (
-            <Link href={href(`/actualites/${lead.slug}`)} className="news-featured card-link">
+            <Link href={href(`/actualites/${lead.slug}`)} className="news-featured card-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <div className="media">
                 <Image src={lead.image} alt={lead.imageAlt} fill priority sizes="(max-width: 900px) 100vw, 58vw" />
               </div>

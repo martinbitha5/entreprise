@@ -13,3 +13,17 @@ export function formatDate(iso: string): string {
     new Date(iso),
   );
 }
+
+/** Siège de GOBLAIRE GROUP, en République démocratique du Congo. */
+export const HEADQUARTERS = {
+  building: "Immeuble Equity BCDC, 11ᵉ niveau",
+  street: "15, boulevard du 30 Juin",
+  city: "Kinshasa",
+  country: "République démocratique du Congo",
+} as const;
+
+export const HEADQUARTERS_LINES = [
+  HEADQUARTERS.building,
+  HEADQUARTERS.street,
+  `${HEADQUARTERS.city}, ${HEADQUARTERS.country}`,
+] as const;

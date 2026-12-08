@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/i18n/dictionaries";
-import { href } from "@/lib/site";
+import { HEADQUARTERS_LINES, href } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/ContactForm";
@@ -47,6 +47,24 @@ export default function ContactPage() {
                   {t.infoTitle}
                 </h2>
                 <dl className="info-list">
+                  <div>
+                    <dt>{t.hqLabel}</dt>
+                    <dd>
+                      <address className="hq-address">
+                        {HEADQUARTERS_LINES.map((line) => (
+                          <span key={line}>{line}</span>
+                        ))}
+                      </address>
+                      <a
+                        className="text-link"
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(HEADQUARTERS_LINES.join(", "))}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t.hqMap}
+                      </a>
+                    </dd>
+                  </div>
                   <div>
                     <dt>{t.emailLabel}</dt>
                     <dd>
