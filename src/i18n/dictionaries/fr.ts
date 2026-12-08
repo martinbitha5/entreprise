@@ -1,6 +1,4 @@
-import type { Dictionary } from "./en";
-
-export const fr: Dictionary = {
+export const fr = {
   meta: {
     description:
       "GOBLAIRE GROUP est un groupe congolais de technologies et de services engagé pour le développement de la République démocratique du Congo et de l’Afrique, à travers trois activités : GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE DIGITAL.",
@@ -10,7 +8,6 @@ export const fr: Dictionary = {
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
     mainNav: "Navigation principale",
-    language: "Langue",
     home: "Accueil GOBLAIRE GROUP",
     breadcrumb: "Fil d’Ariane",
   },
@@ -35,7 +32,7 @@ export const fr: Dictionary = {
     viewProduct: "Voir le produit",
     contactUs: "Nous contacter",
     getInTouch: "Prendre contact",
-    division: "Division",
+    owner: "Développé par",
     status: "Statut",
     category: "Catégorie",
     back: "Retour",
@@ -45,14 +42,11 @@ export const fr: Dictionary = {
     available: "Disponible",
     beta: "Bêta",
     "in-development": "En développement",
-    planned: "En préparation",
   },
   newsCategories: {
-    corporate: "Groupe",
-    tech: "Technologie",
-    travel: "Voyage",
-    digital: "Digital",
-    insights: "Perspectives",
+    groupe: "Groupe",
+    produits: "Produits",
+    perspectives: "Perspectives",
   },
   footer: {
     tagline: "Un groupe congolais de technologies et de services, engagé pour le développement de la RDC et de l’Afrique.",
@@ -96,9 +90,9 @@ export const fr: Dictionary = {
     missionAnd: "et",
     missionDigital: "les services numériques",
     missionEnd: "plus simples, plus fiables et accessibles à tous, au Congo et partout en Afrique.",
-    productsEyebrow: "Innovations à la une",
-    productsTitle: "Produits et plateformes en préparation",
-    productsLead: "Les applications et plateformes que nos équipes développent pour la RDC et l’Afrique.",
+    productsEyebrow: "Nos produits",
+    productsTitle: "Ce que GOBLAIRE GROUP construit",
+    productsLead: "Les produits dont le groupe a lancé le développement, pensés pour la RDC et l’Afrique.",
     innovationEyebrow: "Innovation",
     innovationTitle: "Innover avec un objectif.",
     innovationText:
@@ -200,19 +194,13 @@ export const fr: Dictionary = {
     otherTitle: "Les autres activités GOBLAIRE",
     contactTitle: "Envie de travailler avec",
     contactText: "Parlez-nous de votre projet ou de vos besoins. La bonne équipe reviendra vers vous.",
-    productsTitle: "Produits de",
   },
   products: {
     title: "Nos produits",
     eyebrow: "Nos produits",
-    heroTitle: "Applications, logiciels et plateformes conçus par GOBLAIRE.",
+    heroTitle: "Les produits de GOBLAIRE GROUP.",
     heroLead:
-      "Nos équipes conçoivent et développent des produits numériques pour la RDC et l’Afrique, dans la technologie, le voyage et les services numériques. Découvrez ce sur quoi nous travaillons.",
-    filterLabel: "Filtrer par activité",
-    filterAll: "Tous",
-    countOne: "produit",
-    countMany: "produits",
-    empty: "Aucun produit dans cette catégorie pour le moment.",
+      "Les produits numériques que GOBLAIRE GROUP a commencé à développer pour la RDC et l’Afrique. Ils appartiennent au groupe et sont présentés ici dès que leur développement est lancé.",
     overview: "Présentation",
     features: "Fonctionnalités clés",
     interestTitle: "Ce produit vous intéresse ?",
@@ -220,7 +208,7 @@ export const fr: Dictionary = {
       "Manifestez votre intérêt ou posez-nous une question. Nous vous tiendrons informé de l’avancement du produit.",
     interestCta: "Manifester mon intérêt",
     moreTitle: "Autres produits",
-    note: "La disponibilité, les fonctionnalités et le calendrier des produits peuvent évoluer au fil du développement.",
+    note: "D’autres produits seront présentés ici au fil de leur développement. La disponibilité, les fonctionnalités et le calendrier peuvent évoluer.",
   },
   innovation: {
     title: "Innovation",
@@ -350,7 +338,7 @@ export const fr: Dictionary = {
     responseLabel: "Délai de réponse",
     responseText: "Nous nous efforçons de répondre à chaque message sous quelques jours ouvrés.",
     languagesLabel: "Langues",
-    languagesText: "Anglais et français",
+    languagesText: "Français",
     form: {
       title: "Envoyez-nous un message",
       required: "Les champs obligatoires sont signalés par un astérisque",
@@ -429,3 +417,5 @@ export const fr: Dictionary = {
     cta: "Retour à l’accueil",
   },
 };
+
+export type Dictionary = typeof fr;

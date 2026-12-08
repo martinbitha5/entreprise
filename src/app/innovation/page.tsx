@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { resolveLocale, type LocaleParams } from "@/i18n/server";
 import { getDictionary } from "@/i18n/dictionaries";
 import { href } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -12,15 +11,13 @@ import { ArrowRight } from "@/components/Icons";
 const areaColors = ["var(--tech)", "var(--travel)", "var(--digital)", "var(--ink)"];
 const areaImages = ["/images/tech-chip.jpg", "/images/fintech-card.jpg", "/images/tech-screens.jpg", "/images/team-loft.jpg"];
 
-export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
-  const locale = await resolveLocale(params);
-  const t = getDictionary(locale).innovation;
-  return pageMetadata({ locale, path: "/innovation", title: t.title, description: t.heroLead, image: "/images/tech-circuit.jpg" });
+export function generateMetadata(): Metadata {
+  const t = getDictionary().innovation;
+  return pageMetadata({ path: "/innovation", title: t.title, description: t.heroLead, image: "/images/tech-circuit.jpg" });
 }
 
-export default async function InnovationPage({ params }: LocaleParams) {
-  const locale = await resolveLocale(params);
-  const dict = getDictionary(locale);
+export default function InnovationPage() {
+  const dict = getDictionary();
   const t = dict.innovation;
 
   return (
@@ -31,7 +28,7 @@ export default async function InnovationPage({ params }: LocaleParams) {
         lead={t.heroLead}
         image="/images/tech-circuit.jpg"
         imageAlt=""
-        crumbs={[{ label: dict.nav.home, href: href(locale) }, { label: t.title }]}
+        crumbs={[{ label: dict.nav.home, href: href() }, { label: t.title }]}
         crumbLabel={dict.a11y.breadcrumb}
       />
 
@@ -122,7 +119,7 @@ export default async function InnovationPage({ params }: LocaleParams) {
               </h2>
               <p className="lead">{t.transformationText}</p>
               <div className="btn-row">
-                <Link href={href(locale, "/contact?topic=business")} className="btn btn--primary">
+                <Link href={href("/contact?topic=business")} className="btn btn--primary">
                   {t.transformationCta}
                   <ArrowRight />
                 </Link>

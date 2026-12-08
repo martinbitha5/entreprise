@@ -2,52 +2,48 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isLocale, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getDivision } from "@/content/divisions";
 import { getProduct, products } from "@/content/products";
-import { href } from "@/lib/site";
+import { href, SITE_NAME } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Eyebrow } from "@/components/Eyebrow";
 import { CtaBand } from "@/components/CtaBand";
 import { ProductCard, StatusLabel } from "@/components/Cards";
 
-type Props = { params: Promise<{ locale: string; slug: string }> };
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return locales.flatMap((locale) => products.map((p) => ({ locale, slug: p.slug })));
+  return products.map((p) => ({ slug: p.slug }));
 }
 
 async function load(params: Props["params"]) {
-  const { locale, slug } = await params;
+  const { slug } = await params;
   const product = getProduct(slug);
-  if (!isLocale(locale) || !product) notFound();
-  return { locale: locale as Locale, product };
+  if (!product) notFound();
+  return { product };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, product } = await load(params);
+  const { product } = await load(params);
   return pageMetadata({
-    locale,
-    path: `/products/${product.slug}`,
-    title: product.name[locale],
-    description: product.description[locale],
+    path: `/produits/${product.slug}`,
+    title: product.name,
+    description: product.description,
     image: product.image,
   });
 }
 
 export default async function ProductPage({ params }: Props) {
-  const { locale, product } = await load(params);
-  const dict = getDictionary(locale);
+  const { product } = await load(params);
+  const dict = getDictionary();
   const t = dict.products;
-  const division = getDivision(product.division)!;
   const more = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 
   return (
-    <div style={{ "--accent": division.color } as React.CSSProperties}>
+    <div>
       <section className="page-hero">
         <div className="container">
           <div className="product-hero">
@@ -55,14 +51,14 @@ export default async function ProductPage({ params }: Props) {
               <Breadcrumb
                 label={dict.a11y.breadcrumb}
                 items={[
-                  { label: dict.nav.home, href: href(locale) },
-                  { label: dict.nav.products, href: href(locale, "/products") },
-                  { label: product.name[locale] },
+                  { label: dict.nav.home, href: href() },
+                  { label: dict.nav.products, href: href("/produits") },
+                  { label: product.name },
                 ]}
               />
-              <span className="product-card__division">{division.name}</span>
-              <h1 className="h1">{product.name[locale]}</h1>
-              <p className="lead">{product.tagline[locale]}</p>
+              <span className="product-card__category">{product.category}</span>
+              <h1 className="h1">{product.name}</h1>
+              <p className="lead">{product.tagline}</p>
               <dl className="facts">
                 <div>
                   <dt>{dict.common.status}</dt>
@@ -72,18 +68,16 @@ export default async function ProductPage({ params }: Props) {
                 </div>
                 <div>
                   <dt>{dict.common.category}</dt>
-                  <dd>{product.category[locale]}</dd>
+                  <dd>{product.category}</dd>
                 </div>
                 <div>
-                  <dt>{dict.common.division}</dt>
-                  <dd>
-                    <Link href={href(locale, `/businesses/${division.slug}`)}>{division.name}</Link>
-                  </dd>
+                  <dt>{dict.common.owner}</dt>
+                  <dd>{SITE_NAME}</dd>
                 </div>
               </dl>
             </div>
             <div className="media">
-              <Image src={product.image} alt={product.imageAlt[locale]} fill priority sizes="(max-width: 900px) 100vw, 50vw" />
+              <Image src={product.image} alt={product.imageAlt} fill priority sizes="(max-width: 900px) 100vw, 50vw" />
             </div>
           </div>
         </div>
@@ -96,7 +90,7 @@ export default async function ProductPage({ params }: Props) {
               <span id="overview-title">{t.overview}</span>
             </Eyebrow>
             <p className="h2" style={{ color: "var(--ink)", fontSize: "clamp(1.5rem, 1.15rem + 1.3vw, 2.25rem)" }}>
-              {product.description[locale]}
+              {product.description}
             </p>
           </div>
         </div>
@@ -111,10 +105,10 @@ export default async function ProductPage({ params }: Props) {
           </div>
           <div className="feature-grid feature-grid--4" data-reveal>
             {product.features.map((f, i) => (
-              <div className="feature" key={f.title.en}>
+              <div className="feature" key={f.title}>
                 <span className="feature__index">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{f.title[locale]}</h3>
-                <p className="feature__text">{f.text[locale]}</p>
+                <h3>{f.title}</h3>
+                <p className="feature__text">{f.text}</p>
               </div>
             ))}
           </div>
@@ -130,12 +124,13 @@ export default async function ProductPage({ params }: Props) {
             title={t.interestTitle}
             text={t.interestText}
             cta={t.interestCta}
-            href={href(locale, `/contact?topic=product&product=${product.slug}`)}
+            href={href(`/contact?topic=product&product=${product.slug}`)}
           />
         </div>
       </section>
 
-      <section className="section section--cool" aria-labelledby="more-products">
+      {more.length > 0 && (
+        <section className="section section--cool" aria-labelledby="more-products">
         <div className="container">
           <div className="section-head section-head--row" data-reveal>
             <div>
@@ -143,17 +138,18 @@ export default async function ProductPage({ params }: Props) {
                 {t.moreTitle}
               </h2>
             </div>
-            <Link href={href(locale, "/products")} className="btn btn--secondary">
+            <Link href={href("/produits")} className="btn btn--secondary">
               {dict.common.allProducts}
             </Link>
           </div>
           <div className="product-grid">
             {more.map((p) => (
-              <ProductCard key={p.slug} product={p} locale={locale} dict={dict} />
+              <ProductCard key={p.slug} product={p} dict={dict} />
             ))}
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

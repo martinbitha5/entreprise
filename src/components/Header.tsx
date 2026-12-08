@@ -3,23 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { href } from "@/lib/site";
 import { Logo } from "./Logo";
-import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ArrowRight, ChevronDown, CloseIcon, MenuIcon } from "./Icons";
 
 export type HeaderDivision = { slug: string; name: string; color: string; summary: string };
 
 type Props = {
-  locale: Locale;
   nav: Dictionary["nav"];
   a11y: Dictionary["a11y"];
   divisions: HeaderDivision[];
 };
 
-export function Header({ locale, nav, a11y, divisions }: Props) {
+export function Header({ nav, a11y, divisions }: Props) {
   const pathname = usePathname() || "";
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -29,19 +26,19 @@ export function Header({ locale, nav, a11y, divisions }: Props) {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const links = [
-    { path: "/about", label: nav.about },
-    { path: "/products", label: nav.products },
+    { path: "/a-propos", label: nav.about },
+    { path: "/produits", label: nav.products },
     { path: "/innovation", label: nav.innovation },
-    { path: "/careers", label: nav.careers },
-    { path: "/news", label: nav.news },
+    { path: "/carrieres", label: nav.careers },
+    { path: "/actualites", label: nav.news },
   ];
 
   const isActive = useCallback(
     (path: string) => {
-      const target = href(locale, path);
+      const target = href(path);
       return pathname === target || pathname.startsWith(`${target}/`);
     },
-    [pathname, locale],
+    [pathname],
   );
 
   // Close menus on navigation.
@@ -107,7 +104,7 @@ export function Header({ locale, nav, a11y, divisions }: Props) {
     closeTimer.current = setTimeout(() => setDropdownOpen(false), 140);
   };
 
-  const businessesActive = isActive("/businesses");
+  const businessesActive = isActive("/activites");
 
   return (
     <>
@@ -117,12 +114,12 @@ export function Header({ locale, nav, a11y, divisions }: Props) {
         data-scrolled={scrolled || menuOpen ? "true" : "false"}
       >
         <div className="container site-header__inner">
-          <Link href={href(locale)} className="logo" aria-label={a11y.home}>
+          <Link href={href()} className="logo" aria-label={a11y.home}>
             <Logo />
           </Link>
 
           <nav className="nav" aria-label={a11y.mainNav}>
-            <Link href={href(locale, "/about")} className="nav__link" aria-current={isActive("/about") ? "page" : undefined}>
+            <Link href={href("/a-propos")} className="nav__link" aria-current={isActive("/a-propos") ? "page" : undefined}>
               {nav.about}
             </Link>
 
@@ -140,13 +137,13 @@ export function Header({ locale, nav, a11y, divisions }: Props) {
               </button>
               <div id="businesses-menu" className="dropdown" data-open={dropdownOpen ? "true" : "false"}>
                 {divisions.map((d) => (
-                  <Link key={d.slug} href={href(locale, `/businesses/${d.slug}`)} className="dropdown__link">
+                  <Link key={d.slug} href={href(`/activites/${d.slug}`)} className="dropdown__link">
                     <span className="dropdown__bar" style={{ background: d.color }} />
                     <span className="dropdown__name">{d.name}</span>
                     <span className="dropdown__text">{d.summary}</span>
                   </Link>
                 ))}
-                <Link href={href(locale, "/businesses")} className="dropdown__all">
+                <Link href={href("/activites")} className="dropdown__all">
                   {nav.businessesOverview}
                   <ArrowRight />
                 </Link>
@@ -154,15 +151,14 @@ export function Header({ locale, nav, a11y, divisions }: Props) {
             </div>
 
             {links.slice(1).map((l) => (
-              <Link key={l.path} href={href(locale, l.path)} className="nav__link" aria-current={isActive(l.path) ? "page" : undefined}>
+              <Link key={l.path} href={href(l.path)} className="nav__link" aria-current={isActive(l.path) ? "page" : undefined}>
                 {l.label}
               </Link>
             ))}
           </nav>
 
           <div className="header-actions">
-            <LanguageSwitcher locale={locale} label={a11y.language} />
-            <Link href={href(locale, "/contact")} className="btn btn--primary">
+            <Link href={href("/contact")} className="btn btn--primary">
               {nav.contact}
             </Link>
             <button
@@ -181,34 +177,34 @@ export function Header({ locale, nav, a11y, divisions }: Props) {
 
       <div id="mobile-menu" className="mobile-menu" data-open={menuOpen ? "true" : "false"} aria-hidden={!menuOpen} inert={!menuOpen}>
         <nav aria-label={a11y.mainNav}>
-          <Link href={href(locale)} className="mobile-menu__link" aria-current={pathname === href(locale) ? "page" : undefined}>
+          <Link href={href()} className="mobile-menu__link" aria-current={pathname === href() ? "page" : undefined}>
             {nav.home}
           </Link>
-          <Link href={href(locale, "/about")} className="mobile-menu__link" aria-current={isActive("/about") ? "page" : undefined}>
+          <Link href={href("/a-propos")} className="mobile-menu__link" aria-current={isActive("/a-propos") ? "page" : undefined}>
             {nav.about}
           </Link>
           <Link
-            href={href(locale, "/businesses")}
+            href={href("/activites")}
             className="mobile-menu__link"
-            aria-current={pathname === href(locale, "/businesses") ? "page" : undefined}
+            aria-current={pathname === href("/activites") ? "page" : undefined}
           >
             {nav.businesses}
           </Link>
           <div className="mobile-menu__sub">
             {divisions.map((d) => (
-              <Link key={d.slug} href={href(locale, `/businesses/${d.slug}`)}>
+              <Link key={d.slug} href={href(`/activites/${d.slug}`)}>
                 <span style={{ background: d.color }} />
                 {d.name}
               </Link>
             ))}
           </div>
           {links.slice(1).map((l) => (
-            <Link key={l.path} href={href(locale, l.path)} className="mobile-menu__link" aria-current={isActive(l.path) ? "page" : undefined}>
+            <Link key={l.path} href={href(l.path)} className="mobile-menu__link" aria-current={isActive(l.path) ? "page" : undefined}>
               {l.label}
             </Link>
           ))}
         </nav>
-        <Link href={href(locale, "/contact")} className="btn btn--primary">
+        <Link href={href("/contact")} className="btn btn--primary">
           {nav.contact}
           <ArrowRight />
         </Link>

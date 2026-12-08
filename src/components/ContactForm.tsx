@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { divisions } from "@/content/divisions";
 import { products } from "@/content/products";
@@ -31,7 +30,7 @@ const EMPTY: ContactPayload = {
   website: "",
 };
 
-export function ContactForm({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export function ContactForm({ dict }: { dict: Dictionary }) {
   const f = dict.contact.form;
   const [data, setData] = useState<ContactPayload>(EMPTY);
   const [errors, setErrors] = useState<ContactErrors>({});
@@ -53,7 +52,6 @@ export function ContactForm({ locale, dict }: { locale: Locale; dict: Dictionary
         if (p) {
           next.topic = "product";
           next.product = p.slug;
-          next.division = p.division;
         }
         if (business && divisions.some((x) => x.slug === business)) next.division = business;
         return next;
@@ -88,7 +86,7 @@ export function ContactForm({ locale, dict }: { locale: Locale; dict: Dictionary
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, locale }),
+        body: JSON.stringify(data),
       });
       if (!res.ok) {
         const body = (await res.json().catch(() => null)) as { errors?: ContactErrors } | null;
@@ -178,7 +176,7 @@ export function ContactForm({ locale, dict }: { locale: Locale; dict: Dictionary
             <option value="">{f.productNone}</option>
             {products.map((p) => (
               <option key={p.slug} value={p.slug}>
-                {p.name[locale]}
+                {p.name}
               </option>
             ))}
           </select>

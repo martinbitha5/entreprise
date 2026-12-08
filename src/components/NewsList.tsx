@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { articles, type NewsCategory } from "@/content/news";
 import { NewsCard } from "./Cards";
 
-export function NewsList({ locale, dict, skip = 0 }: { locale: Locale; dict: Dictionary; skip?: number }) {
+export function NewsList({ dict, skip = 0 }: { dict: Dictionary; skip?: number }) {
   const [filter, setFilter] = useState<"all" | NewsCategory>("all");
   const list = articles.slice(skip);
   const categories = Array.from(new Set(list.map((a) => a.category)));
@@ -32,7 +31,7 @@ export function NewsList({ locale, dict, skip = 0 }: { locale: Locale; dict: Dic
       {visible.length > 0 ? (
         <div className="news-grid">
           {visible.map((a, i) => (
-            <NewsCard key={a.slug} article={a} locale={locale} dict={dict} delay={(i % 3) * 80} />
+            <NewsCard key={a.slug} article={a} dict={dict} delay={(i % 3) * 80} />
           ))}
         </div>
       ) : (

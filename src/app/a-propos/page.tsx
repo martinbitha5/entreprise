@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { resolveLocale, type LocaleParams } from "@/i18n/server";
 import { getDictionary } from "@/i18n/dictionaries";
 import { divisions } from "@/content/divisions";
 import { href } from "@/lib/site";
@@ -11,15 +10,13 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { ArrowRight } from "@/components/Icons";
 import { DrcFlag } from "@/components/Flag";
 
-export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
-  const locale = await resolveLocale(params);
-  const t = getDictionary(locale).about;
-  return pageMetadata({ locale, path: "/about", title: t.title, description: t.heroLead, image: "/images/city-towers.jpg" });
+export function generateMetadata(): Metadata {
+  const t = getDictionary().about;
+  return pageMetadata({ path: "/a-propos", title: t.title, description: t.heroLead, image: "/images/city-towers.jpg" });
 }
 
-export default async function AboutPage({ params }: LocaleParams) {
-  const locale = await resolveLocale(params);
-  const dict = getDictionary(locale);
+export default function AboutPage() {
+  const dict = getDictionary();
   const t = dict.about;
 
   return (
@@ -30,7 +27,7 @@ export default async function AboutPage({ params }: LocaleParams) {
         lead={t.heroLead}
         image="/images/city-towers.jpg"
         imageAlt=""
-        crumbs={[{ label: dict.nav.home, href: href(locale) }, { label: t.title }]}
+        crumbs={[{ label: dict.nav.home, href: href() }, { label: t.title }]}
         crumbLabel={dict.a11y.breadcrumb}
       />
 
@@ -61,12 +58,12 @@ export default async function AboutPage({ params }: LocaleParams) {
                   {divisions.map((d) => (
                     <Link
                       key={d.slug}
-                      href={href(locale, `/businesses/${d.slug}`)}
+                      href={href(`/activites/${d.slug}`)}
                       className="structure__child"
                       style={{ "--accent": d.color } as React.CSSProperties}
                     >
                       <strong>{d.name.replace("GOBLAIRE ", "GOBLAIRE ")}</strong>
-                      <span>{d.tagline[locale]}</span>
+                      <span>{d.tagline}</span>
                     </Link>
                   ))}
                 </div>
@@ -158,7 +155,7 @@ export default async function AboutPage({ params }: LocaleParams) {
               </h2>
               <p className="lead">{t.innovationText}</p>
               <div className="btn-row">
-                <Link href={href(locale, "/innovation")} className="btn btn--primary">
+                <Link href={href("/innovation")} className="btn btn--primary">
                   {t.innovationCta}
                   <ArrowRight />
                 </Link>

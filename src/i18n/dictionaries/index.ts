@@ -1,11 +1,8 @@
-import type { Locale } from "@/i18n/config";
-import { en, type Dictionary } from "./en";
-import { fr } from "./fr";
+import { fr, type Dictionary } from "./fr";
 
-const dictionaries: Record<Locale, Dictionary> = { en, fr };
-
-export function getDictionary(locale: Locale): Dictionary {
-  return dictionaries[locale];
+/** Textes du site (le site est en français). */
+export function getDictionary(): Dictionary {
+  return fr;
 }
 
 export type { Dictionary };

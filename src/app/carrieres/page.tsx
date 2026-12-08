@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { resolveLocale, type LocaleParams } from "@/i18n/server";
 import { getDictionary } from "@/i18n/dictionaries";
 import { href } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -9,17 +8,15 @@ import { PageHero } from "@/components/PageHero";
 import { Eyebrow } from "@/components/Eyebrow";
 import { ArrowRight } from "@/components/Icons";
 
-export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
-  const locale = await resolveLocale(params);
-  const t = getDictionary(locale).careers;
-  return pageMetadata({ locale, path: "/careers", title: t.title, description: t.heroLead, image: "/images/team-table.jpg" });
+export function generateMetadata(): Metadata {
+  const t = getDictionary().careers;
+  return pageMetadata({ path: "/carrieres", title: t.title, description: t.heroLead, image: "/images/team-table.jpg" });
 }
 
-export default async function CareersPage({ params }: LocaleParams) {
-  const locale = await resolveLocale(params);
-  const dict = getDictionary(locale);
+export default function CareersPage() {
+  const dict = getDictionary();
   const t = dict.careers;
-  const applyHref = href(locale, "/contact?topic=careers");
+  const applyHref = href("/contact?topic=careers");
 
   return (
     <>
@@ -29,7 +26,7 @@ export default async function CareersPage({ params }: LocaleParams) {
         lead={t.heroLead}
         image="/images/team-table.jpg"
         imageAlt=""
-        crumbs={[{ label: dict.nav.home, href: href(locale) }, { label: t.title }]}
+        crumbs={[{ label: dict.nav.home, href: href() }, { label: t.title }]}
         crumbLabel={dict.a11y.breadcrumb}
       >
         <div className="btn-row">

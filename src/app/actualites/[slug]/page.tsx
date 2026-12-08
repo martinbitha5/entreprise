@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isLocale, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { articles, getArticle } from "@/content/news";
 import { formatDate, href, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -10,47 +9,46 @@ import { pageMetadata } from "@/lib/metadata";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { NewsCard } from "@/components/Cards";
 
-type Props = { params: Promise<{ locale: string; slug: string }> };
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return locales.flatMap((locale) => articles.map((a) => ({ locale, slug: a.slug })));
+  return articles.map((a) => ({ slug: a.slug }));
 }
 
 async function load(params: Props["params"]) {
-  const { locale, slug } = await params;
+  const { slug } = await params;
   const article = getArticle(slug);
-  if (!isLocale(locale) || !article) notFound();
-  return { locale: locale as Locale, article };
+  if (!article) notFound();
+  return { article };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, article } = await load(params);
+  const { article } = await load(params);
   return pageMetadata({
-    locale,
-    path: `/news/${article.slug}`,
-    title: article.title[locale],
-    description: article.excerpt[locale],
+    path: `/actualites/${article.slug}`,
+    title: article.title,
+    description: article.excerpt,
     image: article.image,
   });
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const { locale, article } = await load(params);
-  const dict = getDictionary(locale);
+  const { article } = await load(params);
+  const dict = getDictionary();
   const related = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    headline: article.title[locale],
-    description: article.excerpt[locale],
+    headline: article.title,
+    description: article.excerpt,
     datePublished: article.date,
-    inLanguage: locale,
+    inLanguage: "fr",
     image: `${SITE_URL}${article.image}`,
     publisher: { "@type": "Organization", name: SITE_NAME },
-    mainEntityOfPage: `${SITE_URL}/${locale}/news/${article.slug}`,
+    mainEntityOfPage: `${SITE_URL}/actualites/${article.slug}`,
   };
 
   return (
@@ -62,36 +60,36 @@ export default async function ArticlePage({ params }: Props) {
               <Breadcrumb
                 label={dict.a11y.breadcrumb}
                 items={[
-                  { label: dict.nav.home, href: href(locale) },
-                  { label: dict.news.title, href: href(locale, "/news") },
-                  { label: article.title[locale] },
+                  { label: dict.nav.home, href: href() },
+                  { label: dict.news.title, href: href("/actualites") },
+                  { label: article.title },
                 ]}
               />
               <div className="article__meta">
                 <span className="news-card__cat">{dict.newsCategories[article.category]}</span>
                 <span>
-                  {dict.news.published} <time dateTime={article.date}>{formatDate(article.date, locale)}</time>
+                  {dict.news.published} <time dateTime={article.date}>{formatDate(article.date)}</time>
                 </span>
               </div>
               <h1 className="h1" style={{ fontSize: "clamp(2rem, 1.4rem + 2.6vw, 3.5rem)" }}>
-                {article.title[locale]}
+                {article.title}
               </h1>
-              <p className="lead">{article.excerpt[locale]}</p>
+              <p className="lead">{article.excerpt}</p>
             </div>
             <div className="page-hero__image">
               <div className="media">
-                <Image src={article.image} alt={article.imageAlt[locale]} fill priority sizes="(max-width: 1408px) 100vw, 1280px" />
+                <Image src={article.image} alt={article.imageAlt} fill priority sizes="(max-width: 1408px) 100vw, 1280px" />
               </div>
             </div>
           </div>
         </header>
         <div className="container">
           <div className="article__body">
-            {article.body[locale].map((p) => (
+            {article.body.map((p) => (
               <p key={p}>{p}</p>
             ))}
             <p style={{ fontSize: "1rem" }}>
-              <Link href={href(locale, "/news")} className="text-link">
+              <Link href={href("/actualites")} className="text-link">
                 ← {dict.common.allNews}
               </Link>
             </p>
@@ -110,7 +108,7 @@ export default async function ArticlePage({ params }: Props) {
             </div>
             <div className="news-grid">
               {related.map((a, i) => (
-                <NewsCard key={a.slug} article={a} locale={locale} dict={dict} delay={i * 80} />
+                <NewsCard key={a.slug} article={a} dict={dict} delay={i * 80} />
               ))}
             </div>
           </div>

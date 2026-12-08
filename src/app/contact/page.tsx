@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { resolveLocale, type LocaleParams } from "@/i18n/server";
 import { getDictionary } from "@/i18n/dictionaries";
 import { href } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -7,15 +6,13 @@ import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/ContactForm";
 import { TopicLink } from "@/components/TopicLink";
 
-export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
-  const locale = await resolveLocale(params);
-  const t = getDictionary(locale).contact;
-  return pageMetadata({ locale, path: "/contact", title: t.title, description: t.heroLead });
+export function generateMetadata(): Metadata {
+  const t = getDictionary().contact;
+  return pageMetadata({ path: "/contact", title: t.title, description: t.heroLead });
 }
 
-export default async function ContactPage({ params }: LocaleParams) {
-  const locale = await resolveLocale(params);
-  const dict = getDictionary(locale);
+export default function ContactPage() {
+  const dict = getDictionary();
   const t = dict.contact;
 
   return (
@@ -24,7 +21,7 @@ export default async function ContactPage({ params }: LocaleParams) {
         eyebrow={t.eyebrow}
         title={t.heroTitle}
         lead={t.heroLead}
-        crumbs={[{ label: dict.nav.home, href: href(locale) }, { label: t.title }]}
+        crumbs={[{ label: dict.nav.home, href: href() }, { label: t.title }]}
         crumbLabel={dict.a11y.breadcrumb}
       />
       <section className="section" style={{ paddingTop: 0 }}>
@@ -40,7 +37,7 @@ export default async function ContactPage({ params }: LocaleParams) {
                     <li className="channel" key={c.key}>
                       <h3>{c.title}</h3>
                       <p>{c.text}</p>
-                      <TopicLink href={href(locale, `/contact?topic=${c.key}`)}>{t.selectTopic}</TopicLink>
+                      <TopicLink href={href(`/contact?topic=${c.key}`)}>{t.selectTopic}</TopicLink>
                     </li>
                   ))}
                 </ul>
@@ -71,7 +68,7 @@ export default async function ContactPage({ params }: LocaleParams) {
               </div>
             </aside>
             <div className="form-card" id="contact-form">
-              <ContactForm locale={locale} dict={dict} />
+              <ContactForm dict={dict} />
             </div>
           </div>
         </div>
