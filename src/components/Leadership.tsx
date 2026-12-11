@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Leader } from "@/content/leadership";
 import { href } from "@/lib/site";
-import { ArrowRight, FacebookIcon, InstagramIcon, LinkedInIcon, TikTokIcon, XIcon } from "./Icons";
+import { ArrowRight, FacebookIcon, InstagramIcon, LinkedInIcon, ThreadsIcon, TikTokIcon, XIcon } from "./Icons";
 
 /** Bloc « Rencontrez notre direction » : texte à gauche, portrait à droite. */
 export function LeadershipTeaser({
@@ -64,6 +64,7 @@ export function LeaderCard({ leader, readBio }: { leader: Leader; readBio: strin
 const NETWORKS = {
   linkedin: { name: "LinkedIn", Icon: LinkedInIcon },
   facebook: { name: "Facebook", Icon: FacebookIcon },
+  threads: { name: "Threads", Icon: ThreadsIcon },
   instagram: { name: "Instagram", Icon: InstagramIcon },
   x: { name: "X", Icon: XIcon },
   tiktok: { name: "TikTok", Icon: TikTokIcon },
