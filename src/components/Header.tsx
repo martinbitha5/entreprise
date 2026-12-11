@@ -20,7 +20,6 @@ export function Header({ nav, a11y, divisions }: Props) {
   const pathname = usePathname() || "";
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -55,20 +54,15 @@ export function Header({ nav, a11y, divisions }: Props) {
     };
   }, [menuOpen]);
 
-  // Hide the header when scrolling down, reveal it when scrolling up.
+  // Comme sur le site RVA : l'en-tête reste visible et change d'apparence
+  // dès qu'on a fait défiler la page de 60 px.
   useEffect(() => {
-    let lastY = window.scrollY;
     let ticking = false;
     const onScroll = () => {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
-        const y = window.scrollY;
-        setScrolled(y > 8);
-        if (Math.abs(y - lastY) > 6) {
-          setHidden(y > lastY && y > 240);
-          lastY = y;
-        }
+        setScrolled(window.scrollY > 60);
         ticking = false;
       });
     };
@@ -105,12 +99,15 @@ export function Header({ nav, a11y, divisions }: Props) {
   };
 
   const businessesActive = isActive("/activites");
+  // Sur l'accueil, l'en-tête est transparent au-dessus de la grande photo.
+  const overlay = pathname === href() && !scrolled && !menuOpen && !dropdownOpen;
 
   return (
     <>
       <header
         className="site-header"
-        data-hidden={hidden && !menuOpen && !dropdownOpen ? "true" : "false"}
+        data-home={pathname === href() ? "true" : "false"}
+        data-overlay={overlay ? "true" : "false"}
         data-scrolled={scrolled || menuOpen ? "true" : "false"}
       >
         <div className="container site-header__inner">
