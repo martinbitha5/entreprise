@@ -654,3 +654,277 @@
   border-radius: 6px;
   display: block;
 }
+
+/* --- Clients, devis, factures -------------------------------------------- */
+
+.adm-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.adm-search input {
+  font: inherit;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  min-width: 240px;
+  background: var(--white);
+}
+
+.adm-muted {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.pre {
+  white-space: pre-line;
+}
+
+.adm-lines textarea,
+.adm-lines input {
+  width: 100%;
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.adm-lines textarea {
+  min-width: 260px;
+  resize: vertical;
+}
+
+.adm-lines td.num input {
+  width: 110px;
+  text-align: right;
+}
+
+.adm-lines td {
+  vertical-align: top;
+}
+
+.adm-lines__tools {
+  white-space: nowrap;
+}
+
+.adm-icon-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  font: inherit;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.adm-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.adm-icon-btn:not(:disabled):hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.adm-totals {
+  display: grid;
+  grid-template-columns: auto minmax(140px, max-content);
+  gap: 6px 24px;
+  justify-content: end;
+  margin: 0;
+  text-align: right;
+}
+
+.adm-totals dt {
+  color: var(--muted);
+}
+
+.adm-totals dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.adm-totals .grand {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+/* Document imprimable */
+
+.adm-doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.adm-doc {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 48px;
+  display: grid;
+  gap: 32px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+
+.adm-doc__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.adm-doc__issuer {
+  display: grid;
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.adm-doc__issuer strong {
+  color: var(--ink);
+}
+
+.adm-doc__title {
+  text-align: right;
+}
+
+.adm-doc__title h2 {
+  font-size: 1.75rem;
+}
+
+.adm-doc__title p {
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.adm-doc__title dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 12px;
+  justify-content: end;
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+}
+
+.adm-doc__title dt {
+  color: var(--muted);
+}
+
+.adm-doc__title dd {
+  margin: 0;
+}
+
+.adm-doc__client {
+  display: grid;
+  gap: 2px;
+  max-width: 360px;
+  margin-left: auto;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-radius: 10px;
+}
+
+.adm-doc__label {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  margin-bottom: 4px;
+}
+
+.adm-doc__subject .adm-doc__label {
+  margin-right: 8px;
+}
+
+.adm-doc__lines {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.adm-doc__lines th,
+.adm-doc__lines td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.adm-doc__lines th {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom-color: var(--line-strong);
+}
+
+.adm-doc__lines .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.adm-doc__paid {
+  font-weight: 600;
+  color: #0f5c38;
+}
+
+.adm-doc__notes {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+@media (max-width: 1100px) {
+  .adm-doc-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-doc {
+    padding: 24px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  .adm-side,
+  .adm-top,
+  .adm-noprint {
+    display: none !important;
+  }
+
+  .adm-shell,
+  .adm-doc-layout {
+    display: block;
+  }
+
+  .adm-content {
+    padding: 0;
+    max-width: none;
+  }
+
+  .adm-doc {
+    border: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .adm-doc__client {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
