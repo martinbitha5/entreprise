@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { getDictionary } from "@/i18n/dictionaries";
 import { ArrowRight } from "@/components/Icons";
+import SiteLayout from "./(site)/layout";
 
 export default function NotFound() {
   const t = getDictionary().notFound;
 
   return (
+    <SiteLayout>
     <section className="section">
       <div className="container">
         <div className="not-found">
@@ -21,5 +23,6 @@ export default function NotFound() {
         </div>
       </div>
     </section>
+    </SiteLayout>
   );
 }
