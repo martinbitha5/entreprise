@@ -611,3 +611,9 @@
     grid-template-columns: 1fr;
   }
 }
+
+.adm-message {
+  white-space: pre-wrap;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}

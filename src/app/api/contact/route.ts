@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { LIMITS, validateContact, type ContactPayload } from "@/lib/contact";
+import { createPublicClient } from "@/lib/supabase/server";
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 /**
- * Receives contact-form submissions.
- * Delivery: if CONTACT_WEBHOOK_URL is set, each valid message is forwarded there as JSON
- * (e.g. to an email service, CRM or automation tool). Otherwise it is logged on the server.
+ * Reçoit les messages du formulaire de contact.
+ * Chaque message valide est enregistré dans la table « messages » du backoffice.
+ * Si CONTACT_WEBHOOK_URL est défini, il est aussi transmis en JSON (e-mail, CRM, automatisation).
  */
 export async function POST(request: Request) {
   let raw: Record<string, unknown>;
@@ -42,6 +43,23 @@ export async function POST(request: Request) {
   const { website: _ignored, ...message } = data;
   const entry = { ...message, receivedAt: new Date().toISOString() };
 
+  // 1. Enregistrement dans le backoffice (la règle RLS n'autorise que l'ajout, jamais la lecture).
+  const { error: dbError } = await createPublicClient().from("messages").insert({
+    topic: entry.topic,
+    division: entry.division,
+    product: entry.product ?? "",
+    first_name: entry.firstName,
+    last_name: entry.lastName,
+    email: entry.email,
+    company: entry.company,
+    phone: entry.phone,
+    message: entry.message,
+    locale: entry.locale || "fr",
+  });
+  if (dbError) console.error("[contact] database insert failed", dbError.message);
+
+  // 2. Transmission facultative à un service externe.
+  let forwarded = false;
   const webhook = process.env.CONTACT_WEBHOOK_URL;
   if (webhook) {
     try {
@@ -51,17 +69,14 @@ export async function POST(request: Request) {
         body: JSON.stringify(entry),
       });
       if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
+      forwarded = true;
     } catch (error) {
-      console.error("[contact] delivery failed", error);
-      return NextResponse.json({ ok: false }, { status: 502 });
+      console.error("[contact] webhook delivery failed", error);
     }
-  } else {
-    console.info("[contact] new message (set CONTACT_WEBHOOK_URL to forward it)", {
-      topic: entry.topic,
-      division: entry.division,
-      receivedAt: entry.receivedAt,
-    });
   }
+
+  // Le message n'est perdu que si aucun des deux canaux n'a fonctionné.
+  if (dbError && !forwarded) return NextResponse.json({ ok: false }, { status: 502 });
 
   return NextResponse.json({ ok: true });
 }
