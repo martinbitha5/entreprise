@@ -26,8 +26,10 @@ export const leaders: Leader[] = [
       { network: "x", url: "https://x.com/martinbitha" },
     ],
     bio: [
-      "Martin Bitha a fondé GOBLAIRE GROUP à Kinshasa et en est le directeur général.",
-      "Il dirige les trois activités du groupe, GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE TRADING, ainsi que le développement de ses applications, dont Zola et Biso.",
+      "Martin Bitha Moponda a fondé GOBLAIRE GROUP à Kinshasa. Il en est le président et le directeur général.",
+      "Développeur full stack de métier, il écrit lui-même une bonne partie du code du groupe. Il travaille aussi chez African Transport Systems, à Kinshasa.",
+      "Il a construit Istanbul Fast Food, une plateforme de commande et de livraison pour un restaurant de Kinshasa, pensée pour continuer à fonctionner quand la connexion coupe. Il a aussi développé une API de contrôle des cartes d’embarquement et des bagages, destinée à lutter contre la fraude.",
+      "Aujourd’hui, il dirige les trois activités du groupe, GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE TRADING, ainsi que le développement de ses applications, dont Zola et Biso. Il a aussi conçu le site que vous lisez.",
     ],
   },
 ];
