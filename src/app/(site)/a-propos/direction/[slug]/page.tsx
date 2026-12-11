@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getLeader, leaders } from "@/content/leadership";
+import { getLeader, getLeaders } from "@/lib/content";
 import { href } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -12,15 +12,15 @@ import { SocialLinks } from "@/components/Leadership";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
+export const revalidate = 300;
 
-export function generateStaticParams() {
-  return leaders.map((l) => ({ slug: l.slug }));
+export async function generateStaticParams() {
+  return (await getLeaders()).map((l) => ({ slug: l.slug }));
 }
 
 async function load(params: Props["params"]) {
   const { slug } = await params;
-  const leader = getLeader(slug);
+  const leader = await getLeader(slug);
   if (!leader) notFound();
   return leader;
 }

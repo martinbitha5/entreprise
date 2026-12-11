@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { articles, type NewsCategory } from "@/content/news";
+import type { Article, NewsCategory } from "@/content/news";
 import { NewsCard } from "./Cards";
 
-export function NewsList({ dict, skip = 0 }: { dict: Dictionary; skip?: number }) {
+export function NewsList({ dict, articles }: { dict: Dictionary; articles: Article[] }) {
   const [filter, setFilter] = useState<"all" | NewsCategory>("all");
-  const list = articles.slice(skip);
+  const list = articles;
   const categories = Array.from(new Set(list.map((a) => a.category)));
   const visible = filter === "all" ? list : list.filter((a) => a.category === filter);
 

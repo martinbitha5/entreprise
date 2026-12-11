@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getDictionary } from "@/i18n/dictionaries";
 import { divisions } from "@/content/divisions";
-import { leaders } from "@/content/leadership";
+import { getLeaders } from "@/lib/content";
 import { href } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/PageHero";
@@ -17,7 +17,10 @@ export function generateMetadata(): Metadata {
   return pageMetadata({ path: "/a-propos", title: t.title, description: t.heroLead, image: "/images/city-towers.jpg" });
 }
 
-export default function AboutPage() {
+export const revalidate = 300;
+
+export default async function AboutPage() {
+  const leaders = await getLeaders();
   const dict = getDictionary();
   const t = dict.about;
 
@@ -72,12 +75,14 @@ export default function AboutPage() {
       </section>
 
       {/* La direction */}
+      {leaders[0] && (
       <LeadershipTeaser
         title={dict.leadership.teaserTitle}
         text={dict.leadership.teaserText}
         cta={dict.leadership.teaserCta}
         leader={leaders[0]}
       />
+      )}
 
       {/* Le siège */}
       <Headquarters label={t.hqLabel} title={t.hqTitle} text={t.hqText} mapLabel={dict.contact.hqMap} />

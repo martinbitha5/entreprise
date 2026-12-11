@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
-import { articles, getArticle } from "@/content/news";
+import { getArticle, getArticles } from "@/lib/content";
 import { formatDate, href, SITE_NAME, SITE_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -11,15 +11,15 @@ import { NewsCard } from "@/components/Cards";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
+export const revalidate = 300;
 
-export function generateStaticParams() {
-  return articles.map((a) => ({ slug: a.slug }));
+export async function generateStaticParams() {
+  return (await getArticles()).map((a) => ({ slug: a.slug }));
 }
 
 async function load(params: Props["params"]) {
   const { slug } = await params;
-  const article = getArticle(slug);
+  const article = await getArticle(slug);
   if (!article) notFound();
   return { article };
 }
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ArticlePage({ params }: Props) {
   const { article } = await load(params);
   const dict = getDictionary();
-  const related = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
+  const related = (await getArticles()).filter((a) => a.slug !== article.slug).slice(0, 3);
 
   const jsonLd = {
     "@context": "https://schema.org",

@@ -2,19 +2,22 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getDictionary } from "@/i18n/dictionaries";
-import { articles } from "@/content/news";
+import { getArticles } from "@/lib/content";
 import { formatDate, href } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/PageHero";
 import { NewsList } from "@/components/NewsList";
 import { ArrowRight } from "@/components/Icons";
 
+export const revalidate = 300;
+
 export function generateMetadata(): Metadata {
   const t = getDictionary().news;
   return pageMetadata({ path: "/actualites", title: t.title, description: t.heroLead, image: "/images/team-session.jpg" });
 }
 
-export default function NewsPage() {
+export default async function NewsPage() {
+  const articles = await getArticles();
   const dict = getDictionary();
   const t = dict.news;
   const [lead] = articles;
@@ -52,7 +55,7 @@ export default function NewsPage() {
               </div>
             </Link>
           )}
-          <NewsList dict={dict} skip={1} />
+          <NewsList dict={dict} articles={articles.slice(1)} />
         </div>
       </section>
     </>

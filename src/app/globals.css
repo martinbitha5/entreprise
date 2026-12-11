@@ -4655,3 +4655,68 @@ html {
     order: 0;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Offres d'emploi
+   -------------------------------------------------------------------------- */
+
+.job-board {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.job-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.job-row {
+  display: grid;
+  gap: 6px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+}
+
+.job-row__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.job-row:hover .job-row__title {
+  color: var(--accent-ink);
+}
+
+.job-row__meta {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.job-row__summary {
+  color: var(--ink-soft);
+  max-width: 720px;
+}
+
+.job-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 0;
+}
+
+.job-facts dt {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.job-facts dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+.article__body .h3 {
+  margin-bottom: -8px;
+}

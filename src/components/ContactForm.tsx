@@ -45,6 +45,7 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
       const topic = params.get("topic");
       const product = params.get("product");
       const business = params.get("business");
+      const job = params.get("poste")?.slice(0, 120);
       setData((d) => {
         const next = { ...d };
         if (topic && (contactTopics as readonly string[]).includes(topic)) next.topic = topic as ContactTopic;
@@ -54,6 +55,7 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
           next.product = p.slug;
         }
         if (business && divisions.some((x) => x.slug === business)) next.division = business;
+        if (job && !d.message) next.message = `Candidature pour le poste : ${job}\n\n`;
         return next;
       });
     };

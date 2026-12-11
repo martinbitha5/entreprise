@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
 import { divisions } from "@/content/divisions";
 import { products } from "@/content/products";
-import { articles } from "@/content/news";
-import { leaders } from "@/content/leadership";
+import { getArticles, getJobs, getLeaders } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [articles, leaders, jobs] = await Promise.all([getArticles(), getLeaders(), getJobs()]);
   const paths = [
     "",
     "/a-propos",
@@ -17,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...products.map((p) => `/produits/${p.slug}`),
     "/innovation",
     "/carrieres",
+    ...jobs.map((j) => `/carrieres/${j.slug}`),
     "/actualites",
     ...articles.map((a) => `/actualites/${a.slug}`),
     "/contact",

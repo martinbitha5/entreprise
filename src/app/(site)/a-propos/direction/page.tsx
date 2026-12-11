@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/i18n/dictionaries";
-import { leaders } from "@/content/leadership";
+import { getLeaders } from "@/lib/content";
 import { href } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { LeaderCard } from "@/components/Leadership";
 
-export function generateMetadata(): Metadata {
+export const revalidate = 300;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const leaders = await getLeaders();
   const t = getDictionary().leadership;
   return pageMetadata({ path: "/a-propos/direction", title: t.title, description: t.lead, image: leaders[0]?.photo });
 }
 
-export default function LeadershipPage() {
+export default async function LeadershipPage() {
+  const leaders = await getLeaders();
   const dict = getDictionary();
   const t = dict.leadership;
 
