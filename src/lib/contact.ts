@@ -3,7 +3,7 @@
 export const contactTopics = ["business", "partnership", "general", "careers", "product", "press"] as const;
 export type ContactTopic = (typeof contactTopics)[number];
 
-export const contactDivisions = ["group", "tech", "travel", "digital"] as const;
+export const contactDivisions = ["group", "tech", "travel", "trading"] as const;
 
 export type ContactPayload = {
   topic: string;

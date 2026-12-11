@@ -38,7 +38,7 @@ export const articles: Article[] = [
     title: "GOBLAIRE GROUP lance son site institutionnel officiel",
     excerpt: "Le groupe, ses activités et ses produits sont désormais présentés en ligne.",
     body: [
-      "GOBLAIRE GROUP ouvre son site officiel. On y trouve la présentation du groupe, ses trois activités (GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE DIGITAL) et les applications en cours de développement.",
+      "GOBLAIRE GROUP ouvre son site officiel. On y trouve la présentation du groupe, ses trois activités (GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE TRADING) et les applications en cours de développement.",
       "Les annonces, les nouveaux produits et les offres d’emploi seront publiés ici en premier.",
       "Le formulaire de contact permet d’écrire directement à l’équipe concernée, pour un projet, un partenariat ou une question.",
     ],
@@ -49,11 +49,11 @@ export const articles: Article[] = [
     slug: "presentation-de-nos-trois-activites",
     date: "2026-12-08",
     category: "groupe",
-    title: "Un groupe, trois activités : présentation de GOBLAIRE TECH, TRAVEL et DIGITAL",
-    excerpt: "Logiciel, voyage et services numériques : qui fait quoi dans le groupe.",
+    title: "Un groupe, trois activités : présentation de GOBLAIRE TECH, TRAVEL et TRADING",
+    excerpt: "Technologie, voyage et fourniture aux entreprises : qui fait quoi dans le groupe.",
     body: [
       "GOBLAIRE GROUP est organisé en trois activités. Chacune a son métier et ses clients.",
-      "GOBLAIRE TECH accompagne les organisations dans leurs projets logiciels, fintech et d’intelligence artificielle. GOBLAIRE TRAVEL propose des services de réservation de vols, d’agence de voyage et de gestion des déplacements. GOBLAIRE DIGITAL aide les entreprises à développer leurs activités en ligne.",
+      "GOBLAIRE TECH accompagne les organisations dans leurs projets logiciels, fintech et d’intelligence artificielle. GOBLAIRE TRAVEL propose des services de réservation de vols, d’agence de voyage et de gestion des déplacements. GOBLAIRE TRADING fournit aux entreprises le matériel, les fournitures et les équipements dont elles ont besoin.",
       "Les particuliers viennent surtout pour les voyages, les entreprises pour les logiciels et la présence en ligne. Quand un projet touche plusieurs métiers, les équipes travaillent ensemble.",
     ],
     image: "/images/city-towers.jpg",

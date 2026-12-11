@@ -27,7 +27,7 @@ export const leaders: Leader[] = [
     ],
     bio: [
       "Martin Bitha a fondé GOBLAIRE GROUP à Kinshasa et en est le directeur général.",
-      "Il dirige les trois activités du groupe, GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE DIGITAL, ainsi que le développement de ses applications, dont Zola et Biso.",
+      "Il dirige les trois activités du groupe, GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE TRADING, ainsi que le développement de ses applications, dont Zola et Biso.",
     ],
   },
 ];

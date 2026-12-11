@@ -1,6 +1,6 @@
 /**
  * GOBLAIRE monogram: an open "G" whose crossbar is made of three segments,
- * one for each business (Tech, Travel, Digital).
+ * one for each business (Tech, Travel, Trading).
  */
 export function LogoMark({ className = "logo__mark" }: { className?: string }) {
   return (

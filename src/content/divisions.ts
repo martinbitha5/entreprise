@@ -1,11 +1,13 @@
 /**
- * Les trois activités (divisions) de GOBLAIRE GROUP.
- * Elles décrivent des métiers et des services, indépendamment des produits du groupe.
+ * Les trois activités de GOBLAIRE GROUP, alignées sur l'objet social des statuts (article 2) :
+ * 1. technologie et développement logiciel,
+ * 2. agence de voyages et services touristiques,
+ * 3. commerce général, fourniture et approvisionnement des entreprises.
  */
 
-export type DivisionSlug = "tech" | "travel" | "digital";
+export type DivisionSlug = "tech" | "travel" | "trading";
 
-export type Capability = { title: string; text: string };
+export type Capability = { title: string; text: string; image: string; alt: string };
 
 export type Division = {
   slug: DivisionSlug;
@@ -30,52 +32,50 @@ export const divisions: Division[] = [
     slug: "tech",
     name: "GOBLAIRE TECH",
     color: "#2F5BFF",
-    tagline: "Logiciels, sites et applications pour les entreprises.",
+    tagline: "Logiciels, sites, matériel informatique et formation.",
     summary:
-      "Ingénierie logicielle, applications web et mobiles, fintech, intelligence artificielle et technologies d’entreprise.",
+      "Applications web et mobiles, sites et plateformes, conseil et sécurité informatique, hébergement, matériel et réseaux, formation.",
     intro:
-      "GOBLAIRE TECH est l’activité de développement logiciel du groupe. Elle conçoit et réalise des applications web et mobiles pour les entreprises et les organisations, en RDC et ailleurs en Afrique.",
+      "GOBLAIRE TECH est l’activité technologie du groupe. Elle conçoit et maintient des logiciels, des applications et des sites, conseille les organisations sur leur informatique, fournit le matériel et forme les équipes.",
     body: [
-      "Nous développons pour les conditions réelles de la RDC : la plupart des utilisateurs sont sur téléphone, paient en mobile money et n’ont pas toujours une bonne connexion. Nos applications sont pensées pour ça dès le départ.",
-      "Nous pouvons prendre un projet du cahier des charges jusqu’à la mise en ligne, puis assurer la maintenance.",
+      "Nous développons pour les conditions réelles de la RDC : la plupart des utilisateurs sont sur téléphone, paient en mobile money et n’ont pas toujours une bonne connexion.",
+      "Un même interlocuteur peut prendre en charge le logiciel, l’hébergement, le matériel et la formation des personnes qui vont s’en servir.",
     ],
     heroImage: "/images/tech-laptop.jpg",
     heroAlt: "Un ordinateur portable lumineux dans une pièce sombre",
     secondaryImage: "/images/tech-datacenter.jpg",
     secondaryAlt: "Des ingénieures au travail dans un centre de données",
-    focusTitle: "Nos domaines d’expertise",
+    focusTitle: "Nos services",
     capabilities: [
       {
-        title: "Ingénierie logicielle",
-        text: "Du code relu et testé, que votre équipe pourra reprendre et faire évoluer.",
+        title: "Logiciels, applications et sites",
+        text: "Conception, développement et maintenance d’applications web et mobiles, de sites internet et de plateformes, avec paiement mobile money si besoin.",
+        image: "/images/tech-code.jpg",
+        alt: "Du code affiché sur un écran",
       },
       {
-        title: "Applications web",
-        text: "Sites, espaces clients et outils internes, rapides à charger même avec une petite connexion.",
+        title: "Conseil et sécurité informatique",
+        text: "Audit de vos outils, passage du papier au numérique, organisation du système d’information et protection des données.",
+        image: "/images/team-table.jpg",
+        alt: "Une équipe en réunion autour d’une table",
       },
       {
-        title: "Applications mobiles",
-        text: "Applications iOS et Android, publiées sur l’App Store et Google Play.",
+        title: "Hébergement et cloud",
+        text: "Hébergement de vos applications et de vos données, gestion des serveurs et des services en ligne.",
+        image: "/images/tech-datacenter.jpg",
+        alt: "Des baies de serveurs dans un centre de données",
       },
       {
-        title: "Solutions fintech",
-        text: "Paiement par mobile money et par carte, intégré à vos applications.",
+        title: "Matériel, réseaux et télécoms",
+        text: "Fourniture, installation et entretien d’ordinateurs, de réseaux et d’équipements de télécommunication.",
+        image: "/images/tech-network.webp",
+        alt: "Des câbles réseau bleus branchés sur un équipement",
       },
       {
-        title: "Plateformes numériques",
-        text: "Places de marché et plateformes qui mettent en relation clients, marchands et livreurs.",
-      },
-      {
-        title: "Intelligence artificielle",
-        text: "Automatiser des tâches répétitives : tri de demandes, réponses aux questions fréquentes, modération.",
-      },
-      {
-        title: "Technologies d’entreprise",
-        text: "Gestion des stocks, des commandes ou du personnel, reliée à vos outils existants.",
-      },
-      {
-        title: "Transformation numérique",
-        text: "Passer du papier et des tableurs à des outils en ligne, étape par étape.",
+        title: "Formation",
+        text: "Formation de vos équipes aux outils informatiques et numériques qu’elles utilisent au quotidien.",
+        image: "/images/tech-training.webp",
+        alt: "Une équipe réunie autour d’un ordinateur",
       },
     ],
     highlight: {
@@ -88,13 +88,13 @@ export const divisions: Division[] = [
     slug: "travel",
     name: "GOBLAIRE TRAVEL",
     color: "#E2742E",
-    tagline: "Billets d’avion et organisation de voyages, depuis Kinshasa.",
+    tagline: "Billets, séjours et voyages d’affaires, depuis Kinshasa.",
     summary:
-      "Réservation de vols, services d’agence de voyage et gestion des déplacements, depuis la RDC vers l’Afrique et le monde.",
+      "Billetterie, organisation de voyages et de séjours, hôtels et voitures, visas et assurances, voyages d’affaires et événements.",
     intro:
-      "GOBLAIRE TRAVEL est l’activité voyage du groupe. Elle réserve des billets d’avion et organise les déplacements des particuliers et des entreprises, de la RDC vers l’Afrique et le reste du monde.",
+      "GOBLAIRE TRAVEL est l’agence de voyages du groupe. Elle vend des billets, organise des voyages et des séjours, et s’occupe des formalités, pour les particuliers comme pour les entreprises, en RDC et à l’étranger.",
     body: [
-      "Nous travaillons comme une agence de voyage : on compare les vols pour vous, on réserve et on reste joignable pendant le voyage.",
+      "Nous comparons les offres pour vous, nous réservons et nous restons joignables pendant le voyage.",
       "Pour rendre le billet d’avion plus accessible, le groupe développe aussi une plateforme qui permettra de le payer en plusieurs fois.",
     ],
     heroImage: "/images/travel-wing.jpg",
@@ -104,20 +104,34 @@ export const divisions: Division[] = [
     focusTitle: "Nos services",
     capabilities: [
       {
-        title: "Réservation de billets d’avion",
-        text: "Plusieurs compagnies comparées, le prix complet annoncé avant de réserver.",
+        title: "Billetterie",
+        text: "Billets d’avion, de train, de bateau et de bus. Plusieurs offres comparées, le prix complet annoncé avant de réserver.",
+        image: "/images/travel-plane.jpg",
+        alt: "Un avion de ligne en vol",
       },
       {
-        title: "Itinéraires",
-        text: "Allers simples, allers-retours et voyages avec plusieurs étapes.",
+        title: "Voyages et séjours",
+        text: "Organisation et réservation de voyages et de séjours, seul, en famille ou en groupe.",
+        image: "/images/travel-coast.jpg",
+        alt: "Une côte vue d’en haut",
       },
       {
-        title: "Services d’agence de voyage",
-        text: "Conseils sur les escales, les bagages et les documents à prévoir selon la destination.",
+        title: "Hôtels, voitures et transport",
+        text: "Réservation d’hôtels, location de voitures et transport sur place.",
+        image: "/images/travel-hotel.webp",
+        alt: "Une chambre d’hôtel baignée de lumière",
       },
       {
-        title: "Gestion des déplacements",
-        text: "Un interlocuteur unique pour les voyages de vos équipes, avec un suivi des dépenses.",
+        title: "Visas, documents et assurance",
+        text: "Aide pour les demandes de visa, les documents de voyage et l’assurance voyage.",
+        image: "/images/travel-passport.webp",
+        alt: "Un passeport ouvert couvert de tampons",
+      },
+      {
+        title: "Voyages d’affaires et événements",
+        text: "Déplacements des équipes, circuits et excursions, séminaires et événements, avec un seul interlocuteur.",
+        image: "/images/travel-events.webp",
+        alt: "Un public assis devant une présentation sur grand écran",
       },
     ],
     highlight: {
@@ -127,49 +141,53 @@ export const divisions: Division[] = [
     },
   },
   {
-    slug: "digital",
-    name: "GOBLAIRE DIGITAL",
+    slug: "trading",
+    name: "GOBLAIRE TRADING",
     color: "#7A4DF5",
-    tagline: "Sites, réseaux sociaux et vente en ligne pour les entreprises.",
+    tagline: "Fournitures, équipements et approvisionnement pour les entreprises.",
     summary:
-      "Sites internet, boutiques en ligne, réseaux sociaux et design pour les entreprises.",
+      "Achat, import, export et distribution de biens et d’équipements, fournitures pour les entreprises et les administrations, logistique, appels d’offres.",
     intro:
-      "GOBLAIRE DIGITAL est l’activité services numériques du groupe. Elle aide les entreprises à exister en ligne : un site, une boutique, des réseaux sociaux tenus à jour.",
+      "GOBLAIRE TRADING est l’activité commerce général du groupe. Elle achète, importe et livre les biens et les équipements dont les entreprises et les administrations ont besoin.",
     body: [
-      "Beaucoup de clients cherchent d’abord sur internet avant d’acheter ou d’appeler. Nous aidons les entreprises à y être visibles, avec des informations justes et un message clair.",
-      "Une même équipe s’occupe du design, des textes et de la technique, ce qui évite de multiplier les prestataires.",
+      "Matériel de bureau, consommables, équipements : nous trouvons le produit, nous l’importons si nécessaire et nous le livrons.",
+      "Nous répondons aussi aux appels d’offres publics et privés.",
     ],
-    heroImage: "/images/digital-desk.jpg",
-    heroAlt: "Une équipe qui collabore autour d’ordinateurs portables",
-    secondaryImage: "/images/digital-analytics.jpg",
-    secondaryAlt: "Tableau de bord analytique sur un ordinateur portable",
+    heroImage: "/images/trading-warehouse.webp",
+    heroAlt: "De hautes étagères remplies de cartons dans un grand entrepôt",
+    secondaryImage: "/images/trading-truck.webp",
+    secondaryAlt: "Un camion de marchandises sur la route",
     focusTitle: "Nos services",
     capabilities: [
       {
-        title: "Services numériques",
-        text: "Création de sites, noms de domaine, adresses e-mail professionnelles.",
+        title: "Achat, import et export",
+        text: "Achat, importation, exportation et distribution de biens, de produits et d’équipements. Représentation de marques.",
+        image: "/images/trading-port.webp",
+        alt: "Un porte-conteneurs et des grues dans un port",
       },
       {
-        title: "Solutions pour le commerce en ligne",
-        text: "Boutiques en ligne avec paiement mobile money et suivi des commandes.",
+        title: "Fournitures pour les entreprises",
+        text: "Matériel, consommables et fournitures de bureau pour les entreprises, les administrations et les organismes publics ou privés.",
+        image: "/images/trading-supplies.webp",
+        alt: "Des étagères remplies de classeurs et de dossiers colorés",
       },
       {
-        title: "Communication digitale",
-        text: "Publications, visuels et campagnes sur les réseaux sociaux.",
+        title: "Logistique et stockage",
+        text: "Stockage, préparation et livraison des commandes, pour un approvisionnement régulier.",
+        image: "/images/trading-stock.webp",
+        alt: "Une allée d’entrepôt bordée de cartons",
       },
       {
-        title: "Design",
-        text: "Logos, chartes graphiques et maquettes d’écrans.",
-      },
-      {
-        title: "Accompagnement à la croissance",
-        text: "Suivi des visites et des ventes, avec un point régulier pour décider quoi améliorer.",
+        title: "Appels d’offres",
+        text: "Réponse aux appels d’offres et aux marchés publics et privés.",
+        image: "/images/trading-tender.webp",
+        alt: "Deux personnes qui examinent des documents ensemble",
       },
     ],
     highlight: {
       eyebrow: "Notre engagement",
-      title: "On commence petit si vous voulez.",
-      text: "Une page simple avec vos horaires et votre adresse, puis une boutique quand vous êtes prêt : nous adaptons le projet à votre budget.",
+      title: "Un devis détaillé avant chaque commande.",
+      text: "Le prix, les quantités et le délai de livraison sont écrits dans le devis. Vous commandez en sachant ce que vous payez.",
     },
   },
 ];

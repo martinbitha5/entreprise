@@ -1,7 +1,7 @@
 export const fr = {
   meta: {
     description:
-      "GOBLAIRE GROUP est une entreprise congolaise basée à Kinshasa. Elle regroupe trois activités, GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE DIGITAL, et développe ses propres applications, dont Zola et Biso.",
+      "GOBLAIRE GROUP est une entreprise congolaise basée à Kinshasa. Elle regroupe trois activités, GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE TRADING, et développe ses propres applications, dont Zola et Biso.",
   },
   a11y: {
     skip: "Aller au contenu",
@@ -61,7 +61,7 @@ export const fr = {
   },
   footer: {
     about:
-      "Entreprise congolaise basée à Kinshasa. Trois activités, GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE DIGITAL, et des applications que nous construisons nous-mêmes.",
+      "Entreprise congolaise basée à Kinshasa. Trois activités, GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE TRADING, et des applications que nous construisons nous-mêmes.",
     hqLabel: "Notre siège",
     map: "Voir sur la carte",
     groupTitle: "Le groupe",
@@ -85,7 +85,7 @@ export const fr = {
       },
       {
         label: "Activités",
-        text: "Développement logiciel avec GOBLAIRE TECH, voyages avec GOBLAIRE TRAVEL, présence en ligne avec GOBLAIRE DIGITAL",
+        text: "Développement logiciel avec GOBLAIRE TECH, voyages avec GOBLAIRE TRAVEL, fournitures et équipements avec GOBLAIRE TRADING",
         path: "/activites",
         image: "/images/team-session.jpg",
         alt: "Une équipe en réunion de travail",
@@ -147,11 +147,11 @@ export const fr = {
     eyebrow: "À propos de GOBLAIRE GROUP",
     heroTitle: "Une entreprise congolaise de technologies et de services.",
     heroLead:
-      "GOBLAIRE GROUP est née à Kinshasa. Le groupe réunit trois activités, le logiciel, le voyage et les services numériques, et développe ses propres applications pour le marché congolais.",
+      "GOBLAIRE GROUP est née à Kinshasa. Le groupe réunit trois activités, la technologie, le voyage et la fourniture aux entreprises, et développe ses propres applications pour le marché congolais.",
     whoEyebrow: "Le groupe",
     whoTitle: "Trois activités sous un même nom.",
     whoText: [
-      "GOBLAIRE TECH développe des logiciels et des applications pour les entreprises. GOBLAIRE TRAVEL organise les voyages des particuliers et des équipes. GOBLAIRE DIGITAL s’occupe des sites, de la communication en ligne et du commerce électronique.",
+      "GOBLAIRE TECH développe des logiciels et des applications pour les entreprises. GOBLAIRE TRAVEL organise les voyages des particuliers et des équipes. GOBLAIRE TRADING fournit aux entreprises et aux administrations le matériel, les fournitures et les équipements dont elles ont besoin.",
       "Chaque activité a ses clients et ses équipes. Elles partagent le même siège à Kinshasa et travaillent ensemble quand un projet touche plusieurs métiers.",
     ],
     whatEyebrow: "Ce que nous faisons",
@@ -216,7 +216,7 @@ export const fr = {
   businesses: {
     title: "Nos activités",
     eyebrow: "Nos activités",
-    heroTitle: "Logiciel, voyage et services numériques.",
+    heroTitle: "Technologie, voyage et fourniture aux entreprises.",
     heroLead:
       "GOBLAIRE GROUP travaille dans trois métiers. Chacun a son équipe et ses clients, en RDC et ailleurs en Afrique.",
     discover: "Découvrir",
@@ -295,7 +295,7 @@ export const fr = {
     transformationEyebrow: "Pour les entreprises",
     transformationTitle: "La même méthode pour les projets de nos clients.",
     transformationText:
-      "GOBLAIRE TECH et GOBLAIRE DIGITAL aident les entreprises congolaises à vendre en ligne, à relier leurs outils entre eux et à mieux servir leurs clients sur internet.",
+      "GOBLAIRE TECH aide les entreprises congolaises à vendre en ligne, à relier leurs outils entre eux et à mieux servir leurs clients sur internet.",
     transformationCta: "Parler de votre projet",
   },
   careers: {

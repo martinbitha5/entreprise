@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // L'ancienne activité GOBLAIRE DIGITAL est remplacée par GOBLAIRE TRADING (statuts, article 2).
+  async redirects() {
+    return [{ source: "/activites/digital", destination: "/activites/trading", permanent: true }];
+  },
   async headers() {
     return [
       {

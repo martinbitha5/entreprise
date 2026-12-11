@@ -96,13 +96,17 @@ export default async function DivisionPage({ params }: Props) {
               {division.focusTitle}
             </h2>
           </div>
-          <div className={division.capabilities.length % 4 === 0 ? "feature-grid feature-grid--4" : "feature-grid"} data-reveal>
-            {division.capabilities.map((c, i) => (
-              <div className="feature" key={c.title}>
-                <span className="feature__index">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{c.title}</h3>
-                <p className="feature__text">{c.text}</p>
-              </div>
+          <div className={division.capabilities.length % 3 === 1 ? "service-grid service-grid--2" : "service-grid"} data-reveal>
+            {division.capabilities.map((c) => (
+              <article className="service-card" key={c.title}>
+                <div className="service-card__photo">
+                  <Image src={c.image} alt={c.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+                </div>
+                <div className="service-card__body">
+                  <h3>{c.title}</h3>
+                  <p>{c.text}</p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
