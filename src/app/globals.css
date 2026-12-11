@@ -4563,3 +4563,95 @@ html {
     color: var(--ink);
   }
 }
+
+/* --------------------------------------------------------------------------
+   Qui sommes-nous (v3) : texte suivi, et une photo + un paragraphe par activité
+   -------------------------------------------------------------------------- */
+
+.about-intro {
+  max-width: 46rem;
+  display: grid;
+  gap: 20px;
+}
+
+.about-activities {
+  display: grid;
+  gap: clamp(48px, 7vw, 96px);
+}
+
+.about-activity {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+
+.about-activity:nth-child(even) .about-activity__photo {
+  order: 2;
+}
+
+.about-activity__photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.about-activity__photo img {
+  object-fit: cover;
+}
+
+.about-activity__text {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.about-activity__text h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.about-activity__text p {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.about-activity .text-link,
+.about-how .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+
+.about-how {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.about-how__text {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .about-activity,
+  .about-how {
+    grid-template-columns: 1fr;
+  }
+
+  .about-activity:nth-child(even) .about-activity__photo {
+    order: 0;
+  }
+}

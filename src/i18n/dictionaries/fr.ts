@@ -118,30 +118,6 @@ export const fr = {
     contactTitle: "Parlons de votre projet",
     contactText: "Décrivez votre besoin en quelques lignes. Nous vous répondons avec la personne qui suivra le dossier.",
   },
-  commitments: [
-    { title: "Embaucher au Congo", text: "Former et employer en RDC les développeurs, les conseillers et les créateurs dont le pays a besoin." },
-    { title: "Payer par mobile money", text: "Nos applications acceptent le mobile money, le moyen de paiement que la plupart des Congolais utilisent." },
-    { title: "Équiper les entreprises d’ici", text: "Aider les entreprises congolaises à vendre en ligne, à s’équiper en logiciels et à organiser leurs voyages." },
-    { title: "Penser aux deux rives", text: "Zola est ouverte en RDC et au Congo-Brazzaville. Nous voulons ensuite aller plus loin en Afrique." },
-  ],
-  values: [
-    {
-      title: "Partir d’un vrai problème",
-      text: "Commander à manger sans négocier au téléphone, savoir à qui l’on parle sur une app de rencontre : nos produits partent de situations concrètes.",
-    },
-    {
-      title: "Faire léger",
-      text: "La data coûte cher et le réseau coupe. Nous concevons des applications légères, qui reprennent seules après une coupure.",
-    },
-    {
-      title: "Dire les prix avant",
-      text: "Le client voit le montant exact avant de payer, que ce soit une course, une commande ou un billet d’avion.",
-    },
-    {
-      title: "Protéger les données",
-      text: "Sur Zola, ni le numéro ni l’adresse e-mail ne sont montrés aux autres membres. Les informations reçues par ce site ne sont pas revendues.",
-    },
-  ],
   about: {
     title: "Qui sommes-nous",
     eyebrow: "À propos de GOBLAIRE GROUP",
@@ -151,66 +127,27 @@ export const fr = {
     whoEyebrow: "Le groupe",
     whoTitle: "Trois activités sous un même nom.",
     whoText: [
-      "GOBLAIRE TECH développe des logiciels et des applications pour les entreprises. GOBLAIRE TRAVEL organise les voyages des particuliers et des équipes. GOBLAIRE TRADING fournit aux entreprises et aux administrations le matériel, les fournitures et les équipements dont elles ont besoin.",
-      "Chaque activité a ses clients et ses équipes. Elles partagent le même siège à Kinshasa et travaillent ensemble quand un projet touche plusieurs métiers.",
+      "GOBLAIRE GROUP est une société par actions simplifiée (SAS) de droit OHADA, au capital de 10 000 USD, présidée par son fondateur, Martin Bitha Moponda. Elle travaille en République démocratique du Congo et à l’étranger.",
+      "Le groupe a trois activités : la technologie, le voyage et la fourniture aux entreprises. Elles partagent le même siège à Kinshasa et travaillent ensemble quand un projet touche plusieurs métiers.",
     ],
-    whatEyebrow: "Ce que nous faisons",
-    whatTitle: "Nos métiers, tels qu’ils figurent dans nos statuts",
-    whatText: "Nous travaillons en République démocratique du Congo et à l’étranger, dans trois domaines.",
-    whatAreas: [
-      {
-        title: "Logiciel et numérique",
-        items: [
-          "Concevoir, développer et maintenir des logiciels, des applications web et mobiles, des sites et des plateformes",
-          "Conseiller les organisations sur leur passage au numérique, leurs systèmes d’information et leur sécurité informatique",
-          "Héberger des applications et des données, et gérer des services dans le cloud",
-          "Fournir, installer et entretenir du matériel informatique, des réseaux et des équipements télécoms",
-          "Former aux outils informatiques et numériques",
-        ],
-      },
-      {
-        title: "Voyage et tourisme",
-        items: [
-          "Vendre des billets d’avion, de train, de bateau et de bus",
-          "Organiser et réserver des voyages et des séjours, seul ou en groupe",
-          "Réserver hôtels, voitures de location et transports sur place",
-          "Aider pour les visas, les documents de voyage et l’assurance",
-          "Organiser des circuits, des voyages d’affaires, des séminaires et des événements",
-        ],
-      },
-      {
-        title: "Fourniture aux entreprises",
-        items: [
-          "Acheter, importer, exporter et distribuer des biens et des équipements",
-          "Fournir du matériel, des consommables et des fournitures de bureau aux entreprises et aux administrations",
-          "Assurer la logistique, le stockage et l’approvisionnement",
-          "Répondre aux appels d’offres publics et privés",
-        ],
-      },
-    ],
-    factsTitle: "L’entreprise en bref",
-    facts: [
-      { label: "Forme", value: "Société par actions simplifiée (SAS), régie par le droit OHADA" },
-      { label: "Capital", value: "10 000 USD" },
-      { label: "Siège", value: "11ᵉ niveau, immeuble Equity BCDC, 15, boulevard du 30 Juin, Gombe, Kinshasa" },
-      { label: "Président", value: "Martin Bitha Moponda" },
-    ],
-    structureTitle: "Organisation du groupe",
-    structureParent: "Société mère",
+    activityText: {
+      tech: "Nous concevons et entretenons des logiciels, des applications web et mobiles et des sites. Nous conseillons les organisations sur leur informatique et leur sécurité, nous hébergeons leurs applications et leurs données, nous installons le matériel et les réseaux, et nous formons les équipes qui s’en servent.",
+      travel: "Nous vendons des billets d’avion, de train, de bateau et de bus, et nous organisons des voyages et des séjours. Nous réservons les hôtels et les voitures, nous aidons pour les visas et l’assurance, et nous organisons voyages d’affaires, séminaires et événements.",
+      trading: "Nous achetons, importons et distribuons des biens et des équipements. Nous fournissons du matériel, des consommables et des fournitures de bureau aux entreprises et aux administrations, nous gérons la logistique et le stockage, et nous répondons aux appels d’offres.",
+    },
+    activityCta: "Voir l’activité",
     hqLabel: "Notre siège",
     hqTitle: "Immeuble Equity BCDC, 11ᵉ\u00a0niveau",
     hqText:
       "Le siège de GOBLAIRE GROUP est au 15, boulevard du 30 Juin, dans la commune de la Gombe, à Kinshasa. Les trois activités du groupe y ont leur adresse.",
-    commitmentEyebrow: "Ce que nous faisons pour le pays",
-    commitmentTitle: "Une entreprise d’ici, qui grandit ici.",
-    commitmentText:
-      "Notre croissance doit se voir au Congo : dans les postes que nous ouvrons, les entreprises locales avec qui nous travaillons et les services qui deviennent plus simples à utiliser.",
-    valuesEyebrow: "Notre façon de travailler",
-    valuesTitle: "Quatre règles que nous appliquons à chaque produit",
-    innovationEyebrow: "Innovation",
-    innovationTitle: "Tester vite, avec de vrais utilisateurs.",
-    innovationText:
-      "Avant d’écrire une ligne de code, nous parlons aux personnes concernées. Puis nous sortons une première version, nous regardons comment elle est utilisée et nous corrigeons.",
+    howEyebrow: "Notre façon de travailler",
+    howTitle: "Ce qui guide nos produits et nos recrutements.",
+    howText: [
+      "Nous partons de situations que tout le monde connaît à Kinshasa : commander à manger sans négocier au téléphone, savoir à qui l’on parle sur une application de rencontre.",
+      "La data coûte cher et le réseau coupe souvent. Nos applications restent légères et acceptent le mobile money, le moyen de paiement de la plupart des Congolais. Le client voit le prix exact avant de payer.",
+      "Sur Zola, ni le numéro ni l’adresse e-mail ne sont montrés aux autres membres, et les informations reçues par ce site ne sont pas revendues.",
+      "Nous embauchons et formons en RDC. Zola est déjà ouverte en RDC et au Congo-Brazzaville ; nous voulons ensuite aller plus loin en Afrique.",
+    ],
     innovationCta: "Notre approche de l’innovation",
   },
   businesses: {
