@@ -48,6 +48,16 @@ export const fr = {
     produits: "Produits",
     perspectives: "Perspectives",
   },
+  leadership: {
+    title: "Direction",
+    lead: "Les personnes qui dirigent GOBLAIRE GROUP et ses activités.",
+    readBio: "Lire la bio",
+    back: "Toute la direction",
+    teaserTitle: "Rencontrez notre direction",
+    teaserText:
+      "GOBLAIRE GROUP est dirigé depuis Kinshasa par son fondateur, Martin Bitha. Découvrez les personnes qui pilotent le groupe et ses trois activités.",
+    teaserCta: "Découvrir la direction",
+  },
   footer: {
     about:
       "Entreprise congolaise basée à Kinshasa. Trois activités, GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE DIGITAL, et des applications que nous construisons nous-mêmes.",

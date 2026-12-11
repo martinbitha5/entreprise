@@ -4045,3 +4045,265 @@ html {
     color: #fff;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Direction (inspiré de meta.com/about/leadership)
+   -------------------------------------------------------------------------- */
+
+.lead-teaser {
+  padding-block: clamp(64px, 9vw, 128px);
+}
+
+.lead-teaser__inner {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+
+.lead-teaser__text {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+}
+
+.lead-teaser__title {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.lead-teaser__lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 34rem;
+}
+
+.lead-teaser__photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.lead-teaser__photo img {
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.6s var(--ease);
+}
+
+.lead-teaser__photo:hover img {
+  transform: scale(1.03);
+}
+
+.lead-teaser__caption {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: grid;
+  gap: 2px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.lead-teaser__caption span {
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .lead-teaser__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .lead-teaser__photo {
+    max-width: 520px;
+    width: 100%;
+  }
+}
+
+/* Page Direction : bandeau clair puis grille de portraits */
+.leaders-hero {
+  background: var(--surface);
+  padding-block: 32px clamp(56px, 7vw, 96px);
+  text-align: center;
+}
+
+.leaders-hero .breadcrumb {
+  justify-content: center;
+}
+
+.leaders-hero__title {
+  margin-top: clamp(32px, 5vw, 64px);
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.leaders-hero__lead {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.leaders-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+@media (max-width: 1024px) {
+  .leaders-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .leaders-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+  }
+}
+
+.leader-card__photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.leader-card__photo img {
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.leader-card__name {
+  margin-top: 16px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.leader-card__role {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.leader-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  color: var(--accent-ink);
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+.leader-card__more-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+
+.leader-card__more:hover .leader-card__more-icon {
+  border-color: currentColor;
+}
+
+/* Page bio */
+.leader-head {
+  padding-block: 32px clamp(40px, 6vw, 72px);
+}
+
+.leader-head__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) 1fr;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+.leader-head__photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.leader-head__photo img {
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.leader-head__name {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.leader-head__role {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 640px) {
+  .leader-head__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .leader-head__photo {
+    max-width: 260px;
+  }
+}
+
+.leader-bio {
+  padding-bottom: clamp(64px, 9vw, 120px);
+}
+
+.leader-bio__text {
+  max-width: 44rem;
+  margin-inline: auto;
+  display: grid;
+  gap: 18px;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.leader-bio__back {
+  justify-self: start;
+  margin-top: 16px;
+  gap: 8px;
+}
+
+/* Portrait vertical : on garde le visage entier. */
+.lead-teaser__photo {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 520px;
+  justify-self: end;
+}
+
+.lead-teaser__photo img,
+.leader-card__photo img,
+.leader-head__photo img {
+  object-position: center top;
+}

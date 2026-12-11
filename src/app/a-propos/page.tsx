@@ -10,6 +10,8 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { ArrowRight } from "@/components/Icons";
 import { DrcFlag } from "@/components/Flag";
 import { Headquarters } from "@/components/Headquarters";
+import { LeadershipTeaser } from "@/components/Leadership";
+import { leaders } from "@/content/leadership";
 
 export function generateMetadata(): Metadata {
   const t = getDictionary().about;
@@ -73,6 +75,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* La direction */}
+      <LeadershipTeaser title={dict.leadership.teaserTitle} text={dict.leadership.teaserText} cta={dict.leadership.teaserCta} leader={leaders[0]} />
 
       {/* Le siège */}
       <Headquarters label={t.hqLabel} title={t.hqTitle} text={t.hqText} mapLabel={dict.contact.hqMap} />
