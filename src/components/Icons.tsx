@@ -55,3 +55,44 @@ export function CheckIcon({ size = 24 }: IconProps) {
     </svg>
   );
 }
+
+/* Icônes de la barre compacte mobile (en-tête après défilement). */
+const stroke = { stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+
+export function BriefcaseIcon({ size = 22 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="7" width="18" height="13" rx="2" {...stroke} />
+      <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18" {...stroke} />
+    </svg>
+  );
+}
+
+export function AppsIcon({ size = 22 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="4" y="4" width="6.5" height="6.5" rx="1.8" {...stroke} />
+      <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" {...stroke} />
+      <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" {...stroke} />
+      <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" {...stroke} />
+    </svg>
+  );
+}
+
+export function NewsIcon({ size = 22 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 4h11a1 1 0 0 1 1 1v14a1 1 0 0 0 1 1H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1Z" {...stroke} />
+      <path d="M17 9h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3" {...stroke} />
+    </svg>
+  );
+}
+
+export function MailIcon({ size = 18 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="5.5" width="18" height="13" rx="2" {...stroke} />
+      <path d="m4 7 8 6 8-6" {...stroke} />
+    </svg>
+  );
+}

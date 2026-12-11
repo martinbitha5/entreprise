@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { href } from "@/lib/site";
 import { Logo } from "./Logo";
-import { ArrowRight, ChevronDown, CloseIcon, MenuIcon } from "./Icons";
+import { AppsIcon, ArrowRight, BriefcaseIcon, ChevronDown, CloseIcon, MailIcon, MenuIcon, NewsIcon } from "./Icons";
 
 export type HeaderDivision = { slug: string; name: string; color: string; summary: string };
 
@@ -109,7 +109,29 @@ export function Header({ nav, a11y, divisions }: Props) {
         data-home={pathname === href() ? "true" : "false"}
         data-overlay={overlay ? "true" : "false"}
         data-scrolled={scrolled || menuOpen ? "true" : "false"}
+        data-compact={scrolled && !menuOpen ? "true" : "false"}
       >
+        {/* Sur mobile, après défilement : barre d'icônes (repris du site RVA). */}
+        <nav className="quickbar" aria-label={a11y.mainNav}>
+          <button type="button" className="quickbar__cell" aria-label={a11y.openMenu} onClick={() => setMenuOpen(true)}>
+            <MenuIcon size={22} />
+          </button>
+          <Link href={href("/activites")} className="quickbar__cell" aria-label={nav.businesses}>
+            <BriefcaseIcon />
+          </Link>
+          <Link href={href("/produits")} className="quickbar__cell" aria-label={nav.products}>
+            <AppsIcon />
+          </Link>
+          <Link href={href("/actualites")} className="quickbar__cell" aria-label={nav.news}>
+            <NewsIcon />
+          </Link>
+          <span className="quickbar__cell">
+            <Link href={href("/contact")} className="quickbar__round" aria-label={nav.contact}>
+              <MailIcon />
+            </Link>
+          </span>
+        </nav>
+
         <div className="container site-header__inner">
           <Link href={href()} className="logo" aria-label={a11y.home}>
             <Logo />

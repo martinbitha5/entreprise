@@ -3997,3 +3997,51 @@ html {
     background: rgba(255, 255, 255, 0.88);
   }
 }
+
+/* Barre d'icônes mobile, affichée à la place de l'en-tête après défilement */
+.quickbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .site-header[data-compact="true"] .site-header__inner {
+    display: none;
+  }
+
+  .site-header[data-compact="true"] .quickbar {
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+  }
+
+  .quickbar__cell {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-right: 1px solid var(--line);
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .quickbar__cell:last-child {
+    border-right: 0;
+  }
+
+  .quickbar__cell:active {
+    background: var(--surface);
+  }
+
+  .quickbar__round {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+  }
+}
