@@ -30,14 +30,14 @@ export const divisions: Division[] = [
     slug: "tech",
     name: "GOBLAIRE TECH",
     color: "#2F5BFF",
-    tagline: "Concevoir les logiciels qui font avancer les entreprises.",
+    tagline: "Logiciels, sites et applications pour les entreprises.",
     summary:
       "Ingénierie logicielle, applications web et mobiles, fintech, intelligence artificielle et technologies d’entreprise.",
     intro:
-      "GOBLAIRE TECH est l’activité technologie et développement logiciel de GOBLAIRE GROUP. Elle accompagne les organisations congolaises et africaines qui veulent moderniser leur façon de travailler grâce au logiciel.",
+      "GOBLAIRE TECH est l’activité de développement logiciel du groupe. Elle conçoit et réalise des applications web et mobiles pour les entreprises et les organisations, en RDC et ailleurs en Afrique.",
     body: [
-      "Nos ingénieurs associent vision produit et exigence technique. Du premier prototype aux plateformes à grande échelle, nous construisons des systèmes sûrs, maintenables et pensés pour les réalités de la RDC : usage d’abord mobile, mobile money et connectivité variable.",
-      "Nous intervenons sur l’ensemble du cycle : conseil, conception, développement, mise en production et maintenance.",
+      "Nous développons pour les conditions réelles de la RDC : la plupart des utilisateurs sont sur téléphone, paient en mobile money et n’ont pas toujours une bonne connexion. Nos applications sont pensées pour ça dès le départ.",
+      "Nous pouvons prendre un projet du cahier des charges jusqu’à la mise en ligne, puis assurer la maintenance.",
     ],
     heroImage: "/images/tech-laptop.jpg",
     heroAlt: "Un ordinateur portable lumineux dans une pièce sombre",
@@ -47,55 +47,55 @@ export const divisions: Division[] = [
     capabilities: [
       {
         title: "Ingénierie logicielle",
-        text: "Des logiciels robustes et testés, bâtis sur des architectures modernes et les meilleures pratiques.",
+        text: "Du code relu et testé, que votre équipe pourra reprendre et faire évoluer.",
       },
       {
         title: "Applications web",
-        text: "Des plateformes web et applications métier rapides, accessibles et agréables à utiliser.",
+        text: "Sites, espaces clients et outils internes, rapides à charger même avec une petite connexion.",
       },
       {
         title: "Applications mobiles",
-        text: "Des applications natives et multiplateformes pour iOS et Android, pensées pour le quotidien.",
+        text: "Applications iOS et Android, publiées sur l’App Store et Google Play.",
       },
       {
         title: "Solutions fintech",
-        text: "Parcours de paiement, intégrations mobile money et services financiers conçus autour de la sécurité.",
+        text: "Paiement par mobile money et par carte, intégré à vos applications.",
       },
       {
         title: "Plateformes numériques",
-        text: "Des plateformes évolutives qui réunissent clients, partenaires et services au même endroit.",
+        text: "Places de marché et plateformes qui mettent en relation clients, marchands et livreurs.",
       },
       {
         title: "Intelligence artificielle",
-        text: "Une IA pragmatique qui automatise, éclaire les décisions et améliore l’expérience client.",
+        text: "Automatiser des tâches répétitives : tri de demandes, réponses aux questions fréquentes, modération.",
       },
       {
         title: "Technologies d’entreprise",
-        text: "Des systèmes qui fluidifient les opérations, intègrent les données et soutiennent les processus clés.",
+        text: "Gestion des stocks, des commandes ou du personnel, reliée à vos outils existants.",
       },
       {
         title: "Transformation numérique",
-        text: "Conseil et mise en œuvre pour les organisations congolaises et africaines qui font entrer leurs activités dans l’ère numérique.",
+        text: "Passer du papier et des tableurs à des outils en ligne, étape par étape.",
       },
     ],
     highlight: {
       eyebrow: "Notre façon de travailler",
-      title: "Un partenaire technique, du premier atelier à la mise en production.",
-      text: "Nous travaillons au plus près de nos clients : nous comprenons leurs enjeux, construisons par étapes courtes et restons à leurs côtés après le lancement pour faire évoluer leurs outils.",
+      title: "Des livraisons courtes, que vous pouvez tester.",
+      text: "Nous découpons le projet en étapes de quelques semaines. À chaque étape, vous testez une version qui fonctionne et vous nous dites ce qu’il faut changer. Après la mise en ligne, nous restons disponibles pour la maintenance.",
     },
   },
   {
     slug: "travel",
     name: "GOBLAIRE TRAVEL",
     color: "#E2742E",
-    tagline: "Rapprocher le Congo du monde.",
+    tagline: "Billets d’avion et organisation de voyages, depuis Kinshasa.",
     summary:
       "Réservation de vols, services d’agence de voyage et gestion des déplacements, depuis la RDC vers l’Afrique et le monde.",
     intro:
-      "GOBLAIRE TRAVEL est l’activité voyage et mobilité de GOBLAIRE GROUP. Depuis la RDC, elle aide particuliers et organisations à préparer et organiser leurs déplacements en Afrique et dans le monde, en toute clarté et en toute confiance.",
+      "GOBLAIRE TRAVEL est l’activité voyage du groupe. Elle réserve des billets d’avion et organise les déplacements des particuliers et des entreprises, de la RDC vers l’Afrique et le reste du monde.",
     body: [
-      "Nous offrons l’accompagnement personnalisé d’une agence de voyage : réservation de billets d’avion, organisation d’itinéraires et gestion complète des déplacements.",
-      "Nous pensons que le voyage doit être accessible à davantage de familles et de professionnels congolais. C’est pourquoi nous les accompagnons avec des conseils clairs et un suivi attentif à chaque étape.",
+      "Nous travaillons comme une agence de voyage : on compare les vols pour vous, on réserve et on reste joignable pendant le voyage.",
+      "Pour rendre le billet d’avion plus accessible, le groupe développe aussi une plateforme qui permettra de le payer en plusieurs fois.",
     ],
     heroImage: "/images/travel-wing.jpg",
     heroAlt: "L’aile d’un avion au-dessus des nuages au lever du soleil",
@@ -105,71 +105,71 @@ export const divisions: Division[] = [
     capabilities: [
       {
         title: "Réservation de billets d’avion",
-        text: "Un large choix de compagnies et de destinations, des tarifs clairs et un accompagnement personnel.",
+        text: "Plusieurs compagnies comparées, le prix complet annoncé avant de réserver.",
       },
       {
-        title: "Services de réservation de vols",
-        text: "Une réservation simple et fiable pour les allers simples, allers-retours et multi-destinations.",
+        title: "Itinéraires",
+        text: "Allers simples, allers-retours et voyages avec plusieurs étapes.",
       },
       {
         title: "Services d’agence de voyage",
-        text: "Des conseils d’experts pour organiser les voyages, comparer les options et gérer chaque détail.",
+        text: "Conseils sur les escales, les bagages et les documents à prévoir selon la destination.",
       },
       {
         title: "Gestion des déplacements",
-        text: "Des déplacements organisés et maîtrisés pour les équipes et les organisations.",
+        text: "Un interlocuteur unique pour les voyages de vos équipes, avec un suivi des dépenses.",
       },
     ],
     highlight: {
       eyebrow: "Notre engagement",
-      title: "Un conseiller à vos côtés, du devis au retour.",
-      text: "Chaque voyage est suivi de bout en bout : choix de l’itinéraire, réservation, documents de voyage, changements de dernière minute. Nos clients savent toujours à qui s’adresser.",
+      title: "Le même conseiller, du devis au retour.",
+      text: "Un vol annulé ou une date à changer : vous appelez la personne qui a fait votre réservation, pas un standard.",
     },
   },
   {
     slug: "digital",
     name: "GOBLAIRE DIGITAL",
     color: "#7A4DF5",
-    tagline: "Aider les entreprises congolaises à grandir dans un monde numérique.",
+    tagline: "Sites, réseaux sociaux et vente en ligne pour les entreprises.",
     summary:
-      "Services numériques, solutions pour le commerce en ligne, communication digitale et expériences qui font grandir les entreprises.",
+      "Sites internet, boutiques en ligne, réseaux sociaux et design pour les entreprises.",
     intro:
-      "GOBLAIRE DIGITAL est l’activité services numériques de GOBLAIRE GROUP. Elle accompagne les entreprises de la RDC et de toute l’Afrique à chaque étape de leur développement numérique, de la création d’une présence en ligne à la conception d’expériences digitales marquantes.",
+      "GOBLAIRE DIGITAL est l’activité services numériques du groupe. Elle aide les entreprises à exister en ligne : un site, une boutique, des réseaux sociaux tenus à jour.",
     body: [
-      "Chaque entreprise mérite d’être trouvée, comprise et choisie en ligne. Nous aidons nos clients à clarifier leur message, à toucher les bons publics et à faire des canaux numériques un véritable levier de croissance.",
-      "Nos équipes réunissent stratégie, design, contenus et technologie dans une offre unique et cohérente.",
+      "Beaucoup de clients cherchent d’abord sur internet avant d’acheter ou d’appeler. Nous aidons les entreprises à y être visibles, avec des informations justes et un message clair.",
+      "Une même équipe s’occupe du design, des textes et de la technique, ce qui évite de multiplier les prestataires.",
     ],
     heroImage: "/images/digital-desk.jpg",
     heroAlt: "Une équipe qui collabore autour d’ordinateurs portables",
     secondaryImage: "/images/digital-analytics.jpg",
     secondaryAlt: "Tableau de bord analytique sur un ordinateur portable",
-    focusTitle: "Comment nous aidons",
+    focusTitle: "Nos services",
     capabilities: [
       {
         title: "Services numériques",
-        text: "Des services de bout en bout pour faire passer les activités d’une entreprise en ligne, avec efficacité et professionnalisme.",
+        text: "Création de sites, noms de domaine, adresses e-mail professionnelles.",
       },
       {
         title: "Solutions pour le commerce en ligne",
-        text: "Sites, boutiques en ligne et outils pour vendre et servir ses clients sur internet.",
+        text: "Boutiques en ligne avec paiement mobile money et suivi des commandes.",
       },
       {
         title: "Communication digitale",
-        text: "Des messages, contenus et campagnes clairs qui relient les marques à leurs publics.",
+        text: "Publications, visuels et campagnes sur les réseaux sociaux.",
       },
       {
-        title: "Expériences digitales",
-        text: "Des interfaces et parcours soigneusement conçus, qui marquent les esprits pour les bonnes raisons.",
+        title: "Design",
+        text: "Logos, chartes graphiques et maquettes d’écrans.",
       },
       {
         title: "Accompagnement à la croissance",
-        text: "Un partenariat dans la durée pour mesurer, améliorer et développer la performance numérique.",
+        text: "Suivi des visites et des ventes, avec un point régulier pour décider quoi améliorer.",
       },
     ],
     highlight: {
       eyebrow: "Notre engagement",
-      title: "Du premier site web à la stratégie numérique complète.",
-      text: "Qu’une entreprise fasse ses premiers pas en ligne ou accélère une présence existante, GOBLAIRE DIGITAL s’adapte à ses ambitions et grandit avec elle.",
+      title: "On commence petit si vous voulez.",
+      text: "Une page simple avec vos horaires et votre adresse, puis une boutique quand vous êtes prêt : nous adaptons le projet à votre budget.",
     },
   },
 ];

@@ -3708,3 +3708,217 @@ html {
     width: 38vw;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Pied de page (v2) : présentation, siège, liens, contact
+   -------------------------------------------------------------------------- */
+
+.site-footer__main {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px clamp(32px, 6vw, 96px);
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.site-footer__intro {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  max-width: 420px;
+}
+
+.site-footer__about {
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.site-footer__hq {
+  display: grid;
+  gap: 6px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer__hq-label {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.site-footer__hq address {
+  display: grid;
+  font-style: normal;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.site-footer__hq .text-link {
+  justify-self: start;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.site-footer__links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 32px;
+}
+
+.site-footer__write {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer__write h2 {
+  margin: 0;
+}
+
+.site-footer__write p {
+  flex: 1 1 260px;
+  color: var(--muted);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  color: var(--muted);
+}
+
+.site-footer__bottom .site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+@media (max-width: 1024px) {
+  .site-footer__main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer__links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__links > div:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__write {
+    display: grid;
+    justify-items: start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Siège : texte + photo de l'immeuble Equity BCDC
+   -------------------------------------------------------------------------- */
+
+.hq {
+  padding-block: clamp(56px, 8vw, 112px);
+}
+
+.hq--light {
+  background: var(--surface);
+}
+
+.hq--dark {
+  background: #1f2a24;
+  color: #e8ece9;
+}
+
+.hq__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.hq__text {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+
+.hq__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.hq__title {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hq__lead {
+  max-width: 34em;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.hq__address {
+  display: grid;
+  padding-left: 16px;
+  border-left: 3px solid var(--ink);
+  font-style: normal;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.hq__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.hq__photo {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #d9dcdb;
+}
+
+.hq__photo img {
+  object-fit: cover;
+}
+
+.hq--dark .hq__label,
+.hq--dark .hq__lead {
+  color: #b9c3bd;
+}
+
+.hq--dark .hq__title,
+.hq--dark .hq__address {
+  color: #fff;
+}
+
+.hq--dark .hq__address {
+  border-left-color: #fff;
+}
+
+@media (max-width: 860px) {
+  .hq__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hq__photo {
+    max-width: 520px;
+    aspect-ratio: 4 / 5;
+  }
+}

@@ -2,9 +2,8 @@ import Link from "next/link";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { divisions } from "@/content/divisions";
 import { products } from "@/content/products";
-import { HEADQUARTERS, href, SITE_NAME } from "@/lib/site";
+import { HEADQUARTERS_LINES, href, SITE_NAME } from "@/lib/site";
 import { Logo } from "./Logo";
-import { DrcFlag } from "./Flag";
 
 export function Footer({ dict }: { dict: Dictionary }) {
   const { nav, footer } = dict;
@@ -22,58 +21,66 @@ export function Footer({ dict }: { dict: Dictionary }) {
     },
     {
       title: footer.businessesTitle,
-      links: [
-        ...divisions.map((d) => ({ path: `/activites/${d.slug}`, label: d.name })),
-        { path: "/activites", label: nav.businessesOverview },
-      ],
+      links: divisions.map((d) => ({ path: `/activites/${d.slug}`, label: d.name })),
     },
     {
       title: nav.products,
-      links: [
-        ...products.map((p) => ({ path: `/produits/${p.slug}`, label: p.name })),
-        { path: "/produits", label: dict.common.allProducts },
-      ],
-    },
-    {
-      title: footer.connectTitle,
-      links: [
-        { path: "/contact?topic=business", label: footer.businessInquiries },
-        { path: "/contact?topic=partnership", label: footer.partnerships },
-        { path: "/contact", label: nav.contact },
-      ],
+      links: products.map((p) => ({ path: `/produits/${p.slug}`, label: p.shortName })),
     },
   ];
 
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="site-footer__top">
-          {columns.map((col) => (
-            <div key={col.title}>
-              <h2>{col.title}</h2>
-              <ul>
-                {col.links.map((l) => (
-                  <li key={l.path + l.label}>
-                    <Link href={href(l.path)}>{l.label}</Link>
-                  </li>
+        <div className="site-footer__main">
+          <div className="site-footer__intro">
+            <Link href={href()} className="logo" aria-label={dict.a11y.home}>
+              <Logo />
+            </Link>
+            <p className="site-footer__about">{footer.about}</p>
+            <div className="site-footer__hq">
+              <p className="site-footer__hq-label">{footer.hqLabel}</p>
+              <address>
+                {HEADQUARTERS_LINES.map((line) => (
+                  <span key={line}>{line}</span>
                 ))}
-              </ul>
+              </address>
+              <a
+                className="text-link"
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(HEADQUARTERS_LINES.join(", "))}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {footer.map}
+              </a>
             </div>
-          ))}
+          </div>
+
+          <div className="site-footer__links">
+            {columns.map((col) => (
+              <div key={col.title}>
+                <h2>{col.title}</h2>
+                <ul>
+                  {col.links.map((l) => (
+                    <li key={l.path}>
+                      <Link href={href(l.path)}>{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
+
         <div className="site-footer__bottom">
-          <Link href={href()} className="logo logo--small" aria-label={dict.a11y.home}>
-            <Logo />
-          </Link>
+          <p>
+            © {year} {SITE_NAME}, Kinshasa
+          </p>
           <nav className="site-footer__legal" aria-label={footer.legal}>
+            <Link href={href("/mentions-legales#legal-notice")}>{footer.legal}</Link>
             <Link href={href("/mentions-legales#privacy")}>{footer.privacy}</Link>
             <Link href={href("/mentions-legales#terms")}>{footer.terms}</Link>
-            <Link href={href("/mentions-legales#legal-notice")}>{footer.legal}</Link>
           </nav>
-          <p className="site-footer__origin">
-            <DrcFlag />
-            © {year} {SITE_NAME} · {HEADQUARTERS.building}, {HEADQUARTERS.street}, {HEADQUARTERS.city}
-          </p>
         </div>
       </div>
     </footer>

@@ -9,6 +9,7 @@ import { PageHero } from "@/components/PageHero";
 import { Eyebrow } from "@/components/Eyebrow";
 import { ArrowRight } from "@/components/Icons";
 import { DrcFlag } from "@/components/Flag";
+import { Headquarters } from "@/components/Headquarters";
 
 export function generateMetadata(): Metadata {
   const t = getDictionary().about;
@@ -73,6 +74,9 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Le siège */}
+      <Headquarters label={t.hqLabel} title={t.hqTitle} text={t.hqText} mapLabel={dict.contact.hqMap} />
+
       {/* Commitment to the DRC */}
       <section className="section section--dark" id="commitment" aria-labelledby="commitment-title">
         <div className="container">
@@ -102,27 +106,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Vision & mission */}
-      <section className="section section--surface">
-        <div className="container">
-          <div className="split split--top">
-            <div className="split__text" data-reveal>
-              <Eyebrow>{t.visionEyebrow}</Eyebrow>
-              <p className="h2" style={{ color: "var(--ink)" }}>
-                {t.visionTitle}
-              </p>
-            </div>
-            <div className="split__text" data-reveal style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
-              <Eyebrow>{t.missionEyebrow}</Eyebrow>
-              <p className="h2" style={{ color: "var(--ink)" }}>
-                {t.missionTitle}
-              </p>
-              <p className="lead">{t.missionText}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Values */}
       <section className="section" aria-labelledby="values-title">
         <div className="container">
@@ -132,7 +115,7 @@ export default function AboutPage() {
               {t.valuesTitle}
             </h2>
           </div>
-          <div className="feature-grid" data-reveal>
+          <div className="feature-grid feature-grid--4" data-reveal>
             {dict.values.map((v, i) => (
               <div className="feature" key={v.title}>
                 <span className="feature__index">{String(i + 1).padStart(2, "0")}</span>
@@ -168,27 +151,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Ambition */}
-      <section className="section section--dark" aria-labelledby="ambition-title">
-        <div className="container">
-          <div className="section-head" data-reveal>
-            <Eyebrow>{t.ambitionEyebrow}</Eyebrow>
-            <h2 className="h2" id="ambition-title">
-              {t.ambitionTitle}
-            </h2>
-            <p className="lead">{t.ambitionText}</p>
-          </div>
-          <div className="steps" data-reveal style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
-            {t.ambitionPoints.map((p, i) => (
-              <div className="step" key={p.title}>
-                <span className="step__num">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{p.title}</h3>
-                <p className="step__text">{p.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
     </>
   );
 }

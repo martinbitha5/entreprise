@@ -5,7 +5,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { href } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { ArrowUpRight } from "@/components/Icons";
-import { LogoMark } from "@/components/Logo";
+import { Headquarters } from "@/components/Headquarters";
 import { StoreBadges } from "@/components/StoreBadges";
 import { getProduct } from "@/content/products";
 
@@ -59,17 +59,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Le groupe dans le monde */}
-      <section className="g-world">
-        <div className="container g-world__inner" data-reveal>
-          <LogoMark className="g-world__mark" />
-          <h2 className="g-world__title">{t.worldTitle}</h2>
-          <p className="g-world__text">{t.worldText}</p>
-          <Link href={href("/a-propos")} className="pill pill--filled">
-            {t.worldCta}
-          </Link>
-        </div>
-      </section>
+      {/* Le siège, à Kinshasa */}
+      <Headquarters
+        label={t.hqLabel}
+        title={t.hqTitle}
+        text={t.hqText}
+        mapLabel={t.hqMap}
+        link={{ path: "/a-propos", label: t.hqCta }}
+      />
 
       {/* Mises en avant : image + titre */}
       <section className="g-features">
