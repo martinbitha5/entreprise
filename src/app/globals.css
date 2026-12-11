@@ -3922,3 +3922,8 @@ html {
     aspect-ratio: 4 / 5;
   }
 }
+
+/* Le pied de page se détache d'une section grise placée juste au-dessus. */
+.site-footer {
+  border-top: 1px solid var(--line);
+}

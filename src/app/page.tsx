@@ -59,15 +59,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Le siège, à Kinshasa */}
-      <Headquarters
-        label={t.hqLabel}
-        title={t.hqTitle}
-        text={t.hqText}
-        mapLabel={t.hqMap}
-        link={{ path: "/a-propos", label: t.hqCta }}
-      />
-
       {/* Mises en avant : image + titre */}
       <section className="g-features">
         <div className="container g-features__list">
@@ -114,6 +105,15 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Le siège, à Kinshasa */}
+      <Headquarters
+        label={t.hqLabel}
+        title={t.hqTitle}
+        text={t.hqText}
+        mapLabel={t.hqMap}
+        link={{ path: "/a-propos", label: t.hqCta }}
+      />
     </>
   );
 }
