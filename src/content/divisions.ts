@@ -38,7 +38,7 @@ export const divisions: Division[] = [
     intro:
       "GOBLAIRE TECH est l’activité technologie du groupe. Elle conçoit et maintient des logiciels, des applications et des sites, conseille les organisations sur leur informatique, fournit le matériel et forme les équipes.",
     body: [
-      "Nous développons pour les conditions réelles de la RDC : la plupart des utilisateurs sont sur téléphone, paient en mobile money et n’ont pas toujours une bonne connexion.",
+      "Nous développons pour les conditions réelles des marchés où nous opérons : la plupart des utilisateurs sont sur téléphone, paient en mobile money et n’ont pas toujours une bonne connexion.",
       "Un même interlocuteur peut prendre en charge le logiciel, l’hébergement, le matériel et la formation des personnes qui vont s’en servir.",
     ],
     heroImage: "/images/tech-laptop.jpg",
@@ -88,7 +88,7 @@ export const divisions: Division[] = [
     slug: "travel",
     name: "GOBLAIRE TRAVEL",
     color: "#E2742E",
-    tagline: "Billets, séjours et voyages d’affaires, depuis Kinshasa.",
+    tagline: "Billetterie, séjours et voyages d’affaires.",
     summary:
       "Billetterie, organisation de voyages et de séjours, hôtels et voitures, visas et assurances, voyages d’affaires et événements.",
     intro:

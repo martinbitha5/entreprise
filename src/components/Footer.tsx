@@ -58,7 +58,7 @@ export function Footer({ dict }: { dict: Dictionary }) {
 
         <div className="site-footer__bottom">
           <p>
-            © {year} {SITE_NAME}, Kinshasa
+            © {year} {SITE_NAME} SAS. Tous droits réservés.
           </p>
           <nav className="site-footer__legal" aria-label={footer.legal}>
             <Link href={href("/mentions-legales#legal-notice")}>{footer.legal}</Link>
