@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { divisions } from "@/content/divisions";
 import { products } from "@/content/products";
-import { HEADQUARTERS_LINES, href, SITE_NAME } from "@/lib/site";
+import { href, SITE_NAME } from "@/lib/site";
 import { Logo } from "./Logo";
 
 export function Footer({ dict }: { dict: Dictionary }) {
@@ -38,22 +38,6 @@ export function Footer({ dict }: { dict: Dictionary }) {
               <Logo />
             </Link>
             <p className="site-footer__about">{footer.about}</p>
-            <div className="site-footer__hq">
-              <p className="site-footer__hq-label">{footer.hqLabel}</p>
-              <address>
-                {HEADQUARTERS_LINES.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </address>
-              <a
-                className="text-link"
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(HEADQUARTERS_LINES.join(", "))}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {footer.map}
-              </a>
-            </div>
           </div>
 
           <div className="site-footer__links">

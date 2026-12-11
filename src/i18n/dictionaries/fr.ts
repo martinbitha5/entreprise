@@ -61,7 +61,7 @@ export const fr = {
   },
   footer: {
     about:
-      "Entreprise congolaise basée à Kinshasa. Trois activités, GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE TRADING, et des applications que nous construisons nous-mêmes.",
+      "Groupe Organisé pour le Business, le Leadership, l’Avancement, l’Innovation, la Recherche et l’Entrepreneuriat.",
     hqLabel: "Notre siège",
     map: "Voir sur la carte",
     groupTitle: "Le groupe",
