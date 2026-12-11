@@ -309,7 +309,7 @@ export const fr = {
     why: [
       { title: "Des produits utilisés", text: "Vous travaillez sur des applications que vos proches peuvent ouvrir sur leur téléphone." },
       { title: "Des responsabilités tôt", text: "Prendre en charge une partie d’un produit et apprendre auprès de personnes expérimentées." },
-      { title: "Plusieurs métiers", text: "Logiciel, voyage ou numérique : vous pouvez changer d’activité au sein du groupe." },
+      { title: "Plusieurs métiers", text: "Technologie, voyage ou commerce : vous pouvez changer d’activité au sein du groupe." },
       { title: "Un siège à Kinshasa", text: "Le travail se fait au Congo, pour des utilisateurs congolais." },
     ],
     areasEyebrow: "Métiers",

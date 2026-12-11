@@ -75,7 +75,6 @@ export default function InnovationPage() {
           <div className="feature-grid feature-grid--4" data-reveal>
             {t.principles.map((p, i) => (
               <div className="feature" key={p.title}>
-                <span className="feature__index">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{p.title}</h3>
                 <p className="feature__text">{p.text}</p>
               </div>

@@ -48,7 +48,6 @@ export default function CareersPage() {
           <div className="feature-grid feature-grid--4" data-reveal>
             {t.why.map((w, i) => (
               <div className="feature" key={w.title}>
-                <span className="feature__index">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{w.title}</h3>
                 <p className="feature__text">{w.text}</p>
               </div>

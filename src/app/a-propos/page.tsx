@@ -89,7 +89,6 @@ export default function AboutPage() {
           <div className="what-grid" data-reveal>
             {t.whatAreas.map((area, i) => (
               <div className="what-area" key={area.title}>
-                <span className="feature__index">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{area.title}</h3>
                 <ul>
                   {area.items.map((item) => (
@@ -137,9 +136,6 @@ export default function AboutPage() {
           <div className="feature-grid feature-grid--4" data-reveal>
             {dict.commitments.map((c, i) => (
               <div className="feature" key={c.title}>
-                <span className="feature__index" style={{ color: "#F7D618" }}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <h3>{c.title}</h3>
                 <p className="feature__text">{c.text}</p>
               </div>
@@ -160,7 +156,6 @@ export default function AboutPage() {
           <div className="feature-grid feature-grid--4" data-reveal>
             {dict.values.map((v, i) => (
               <div className="feature" key={v.title}>
-                <span className="feature__index">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{v.title}</h3>
                 <p className="feature__text">{v.text}</p>
               </div>
