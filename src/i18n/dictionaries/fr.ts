@@ -52,6 +52,7 @@ export const fr = {
     title: "Direction",
     lead: "Les personnes qui dirigent GOBLAIRE GROUP et ses activités.",
     readBio: "Lire la bio",
+    followOn: "Suivre sur",
     back: "Toute la direction",
     teaserTitle: "Rencontrez notre direction",
     teaserText:
@@ -152,6 +153,47 @@ export const fr = {
     whoText: [
       "GOBLAIRE TECH développe des logiciels et des applications pour les entreprises. GOBLAIRE TRAVEL organise les voyages des particuliers et des équipes. GOBLAIRE DIGITAL s’occupe des sites, de la communication en ligne et du commerce électronique.",
       "Chaque activité a ses clients et ses équipes. Elles partagent le même siège à Kinshasa et travaillent ensemble quand un projet touche plusieurs métiers.",
+    ],
+    whatEyebrow: "Ce que nous faisons",
+    whatTitle: "Nos métiers, tels qu’ils figurent dans nos statuts",
+    whatText: "Nous travaillons en République démocratique du Congo et à l’étranger, dans trois domaines.",
+    whatAreas: [
+      {
+        title: "Logiciel et numérique",
+        items: [
+          "Concevoir, développer et maintenir des logiciels, des applications web et mobiles, des sites et des plateformes",
+          "Conseiller les organisations sur leur passage au numérique, leurs systèmes d’information et leur sécurité informatique",
+          "Héberger des applications et des données, et gérer des services dans le cloud",
+          "Fournir, installer et entretenir du matériel informatique, des réseaux et des équipements télécoms",
+          "Former aux outils informatiques et numériques",
+        ],
+      },
+      {
+        title: "Voyage et tourisme",
+        items: [
+          "Vendre des billets d’avion, de train, de bateau et de bus",
+          "Organiser et réserver des voyages et des séjours, seul ou en groupe",
+          "Réserver hôtels, voitures de location et transports sur place",
+          "Aider pour les visas, les documents de voyage et l’assurance",
+          "Organiser des circuits, des voyages d’affaires, des séminaires et des événements",
+        ],
+      },
+      {
+        title: "Fourniture aux entreprises",
+        items: [
+          "Acheter, importer, exporter et distribuer des biens et des équipements",
+          "Fournir du matériel, des consommables et des fournitures de bureau aux entreprises et aux administrations",
+          "Assurer la logistique, le stockage et l’approvisionnement",
+          "Répondre aux appels d’offres publics et privés",
+        ],
+      },
+    ],
+    factsTitle: "L’entreprise en bref",
+    facts: [
+      { label: "Forme", value: "Société par actions simplifiée (SAS), régie par le droit OHADA" },
+      { label: "Capital", value: "10 000 USD" },
+      { label: "Siège", value: "11ᵉ niveau, immeuble Equity BCDC, 15, boulevard du 30 Juin, Gombe, Kinshasa" },
+      { label: "Président", value: "Martin Bitha Moponda" },
     ],
     structureTitle: "Organisation du groupe",
     structureParent: "Société mère",
@@ -387,7 +429,10 @@ export const fr = {
         id: "legal-notice",
         title: "Mentions légales",
         text: [
-          "Ce site est le site officiel de GOBLAIRE GROUP. Son siège est au 11ᵉ niveau de l’immeuble Equity BCDC, 15, boulevard du 30 Juin, à Kinshasa, en République démocratique du Congo. Les informations d’immatriculation et le nom du directeur de la publication seront publiés sur cette page.",
+          "Ce site est le site officiel de GOBLAIRE GROUP, société par actions simplifiée (SAS) de droit OHADA au capital de 10 000 USD.",
+          "Siège social : 11ᵉ niveau de l’immeuble Equity BCDC, 15, boulevard du 30 Juin, commune de la Gombe, Kinshasa, République démocratique du Congo.",
+          "Président et directeur de la publication : Martin Bitha Moponda.",
+          "Les numéros d’immatriculation (RCCM, identification nationale et numéro d’impôt) seront ajoutés sur cette page.",
           "Sauf mention contraire, les textes, logos et éléments graphiques de ce site appartiennent à GOBLAIRE GROUP. Les photographies sont utilisées sous licence Unsplash, dont celle de l’immeuble Equity BCDC, prise par Christian Majesty.",
         ],
       },

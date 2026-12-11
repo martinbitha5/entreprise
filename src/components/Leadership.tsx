@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Leader } from "@/content/leadership";
 import { href } from "@/lib/site";
-import { ArrowRight } from "./Icons";
+import { ArrowRight, FacebookIcon, InstagramIcon, LinkedInIcon, TikTokIcon, XIcon } from "./Icons";
 
 /** Bloc « Rencontrez notre direction » : texte à gauche, portrait à droite. */
 export function LeadershipTeaser({
@@ -28,13 +28,13 @@ export function LeadershipTeaser({
             {cta}
           </Link>
         </div>
-        <Link href={href(`/a-propos/direction/${leader.slug}`)} className="lead-teaser__photo" data-reveal>
+        <div className="lead-teaser__photo" data-reveal>
           <Image src={leader.photo} alt={leader.photoAlt} fill sizes="(max-width: 860px) 100vw, 40vw" />
           <span className="lead-teaser__caption">
             <strong>{leader.name}</strong>
             <span>{leader.role}</span>
           </span>
-        </Link>
+        </div>
       </div>
     </section>
   );
@@ -58,5 +58,35 @@ export function LeaderCard({ leader, readBio }: { leader: Leader; readBio: strin
         <span className="visually-hidden"> : {leader.name}</span>
       </Link>
     </article>
+  );
+}
+
+const NETWORKS = {
+  linkedin: { name: "LinkedIn", Icon: LinkedInIcon },
+  facebook: { name: "Facebook", Icon: FacebookIcon },
+  instagram: { name: "Instagram", Icon: InstagramIcon },
+  x: { name: "X", Icon: XIcon },
+  tiktok: { name: "TikTok", Icon: TikTokIcon },
+} as const;
+
+/** « Suivre sur » + icônes des réseaux, comme sur les profils de meta.com. */
+export function SocialLinks({ leader, label }: { leader: Leader; label: string }) {
+  if (!leader.social?.length) return null;
+  return (
+    <div className="leader-social">
+      <span>{label}</span>
+      <ul>
+        {leader.social.map(({ network, url }) => {
+          const { name, Icon } = NETWORKS[network];
+          return (
+            <li key={network}>
+              <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${leader.name} sur ${name}`}>
+                <Icon />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

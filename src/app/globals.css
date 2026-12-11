@@ -4307,3 +4307,142 @@ html {
 .leader-head__photo img {
   object-position: center top;
 }
+
+.leader-social {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.leader-social ul {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.leader-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.leader-social a:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Ce que nous faisons (objet social) */
+.section--surface {
+  background: var(--surface);
+}
+
+.what-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.what-area {
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--white);
+}
+
+.what-area h3 {
+  margin-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.what-area ul {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.what-area li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.what-area li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.facts {
+  margin-top: clamp(32px, 4vw, 48px);
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--white);
+}
+
+.facts__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.facts dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 32px;
+  margin: 16px 0 0;
+}
+
+.facts dt {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 4px 0 0;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .what-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .facts dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .facts dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Pas d'animation sur les portraits. */
+.lead-teaser__photo img,
+.lead-teaser__photo:hover img {
+  transition: none;
+  transform: none;
+}

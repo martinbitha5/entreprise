@@ -8,6 +8,7 @@ import { href } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ArrowLeft } from "@/components/Icons";
+import { SocialLinks } from "@/components/Leadership";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -54,6 +55,7 @@ export default async function LeaderPage({ params }: Props) {
             <div>
               <h1 className="leader-head__name">{leader.name}</h1>
               <p className="leader-head__role">{leader.role}</p>
+              <SocialLinks leader={leader} label={t.followOn} />
             </div>
           </div>
         </div>

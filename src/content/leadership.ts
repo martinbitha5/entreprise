@@ -1,3 +1,5 @@
+export type SocialNetwork = "linkedin" | "facebook" | "instagram" | "x" | "tiktok";
+
 export type Leader = {
   slug: string;
   name: string;
@@ -5,6 +7,8 @@ export type Leader = {
   photo: string;
   photoAlt: string;
   bio: string[];
+  /** Comptes publics, affichés sous le profil (« Suivre sur »). Ne mettre que des liens fournis par la personne. */
+  social?: { network: SocialNetwork; url: string }[];
 };
 
 /** Équipe dirigeante, dans l'ordre d'affichage. La première personne est mise en avant sur « Qui sommes-nous ». */
@@ -15,6 +19,7 @@ export const leaders: Leader[] = [
     role: "Fondateur et directeur général",
     photo: "/images/direction/martin-bitha.webp",
     photoAlt: "Portrait de Martin Bitha",
+    social: [],
     bio: [
       "Martin Bitha a fondé GOBLAIRE GROUP à Kinshasa et en est le directeur général.",
       "Il dirige les trois activités du groupe, GOBLAIRE TECH, GOBLAIRE TRAVEL et GOBLAIRE DIGITAL, ainsi que le développement de ses applications, dont Zola et Biso.",

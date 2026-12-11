@@ -76,6 +76,43 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Ce que nous faisons, d'après les statuts */}
+      <section className="section section--surface" aria-labelledby="what-title">
+        <div className="container">
+          <div className="section-head" data-reveal>
+            <Eyebrow>{t.whatEyebrow}</Eyebrow>
+            <h2 className="h2" id="what-title">
+              {t.whatTitle}
+            </h2>
+            <p className="lead">{t.whatText}</p>
+          </div>
+          <div className="what-grid" data-reveal>
+            {t.whatAreas.map((area, i) => (
+              <div className="what-area" key={area.title}>
+                <span className="feature__index">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{area.title}</h3>
+                <ul>
+                  {area.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="facts" data-reveal>
+            <h3 className="facts__title">{t.factsTitle}</h3>
+            <dl>
+              {t.facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
       {/* La direction */}
       <LeadershipTeaser title={dict.leadership.teaserTitle} text={dict.leadership.teaserText} cta={dict.leadership.teaserCta} leader={leaders[0]} />
 
