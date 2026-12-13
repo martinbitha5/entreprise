@@ -163,7 +163,7 @@ export const fr = {
   },
   products: {
     title: "Nos produits",
-    pageTitle: "Les applications que nous développons",
+    pageTitle: "Nos applications",
     allTitle: "Tout le groupe",
     shortcutsLabel: "Accès rapides",
     pageNav: "Sur cette page",
@@ -178,7 +178,7 @@ export const fr = {
     eyebrow: "Nos produits",
     heroTitle: "Les produits de GOBLAIRE GROUP.",
     heroLead:
-      "Les plateformes grand public développées par GOBLAIRE GROUP, présentées ici dès le début de leur développement.",
+      "Les plateformes grand public de GOBLAIRE GROUP : celles déjà disponibles et celles en cours de développement.",
     overview: "Présentation",
     features: "Fonctionnalités",
     interestTitle: "Ce produit vous intéresse ?",

@@ -55,7 +55,14 @@ function Badge({ url, icon, small, big, name, app }: {
 
 /** Boutons App Store et Google Play. Un bouton sans lien reste visible mais n'est pas cliquable. */
 export function StoreBadges({ stores, app }: { stores: Stores; app: string }) {
-  const live = Boolean(stores.ios || stores.android);
+  const note =
+    stores.ios && stores.android
+      ? "Gratuit, sur iPhone et Android."
+      : stores.android
+        ? "Disponible sur Android. Bientôt sur iPhone."
+        : stores.ios
+          ? "Disponible sur iPhone. Bientôt sur Android."
+          : "Bientôt disponible sur iPhone et Android.";
   return (
     <div className="store-badges">
       <div className="store-badges__row">
@@ -63,7 +70,7 @@ export function StoreBadges({ stores, app }: { stores: Stores; app: string }) {
         <Badge url={stores.android} icon={<PlayIcon />} small="Disponible sur" big="Google Play" name="Google Play" app={app} />
       </div>
       <p className="store-badges__note">
-        {live ? "Gratuit, sur iPhone et Android." : "Bientôt disponible sur iPhone et Android."}
+        {note}
       </p>
     </div>
   );

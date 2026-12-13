@@ -2,7 +2,7 @@
  * Produits de GOBLAIRE GROUP.
  *
  * Les produits appartiennent au groupe : ils ne sont rattachés à aucune activité.
- * Seuls les produits dont le développement a commencé sont publiés ici.
+ * Sont publiés ici les produits disponibles et ceux dont le développement a commencé.
  * Chaque produit a sa propre page de présentation sur ce site (/produits/<slug>) :
  * on ne renvoie pas les visiteurs vers le site du produit.
  * Pour en ajouter un, ajouter une entrée à `products` : le catalogue, la page
@@ -77,7 +77,7 @@ export const products: Product[] = [
     name: "Zola",
     shortName: "Zola",
     cta: "Découvrir Zola",
-    status: "in-development",
+    status: "available",
     category: "Rencontres",
     tagline: "Des rencontres sérieuses, avec des personnes vérifiées.",
     description:
@@ -203,8 +203,7 @@ export const products: Product[] = [
     stores: {
       // https://apps.apple.com/app/zola/id<numéro donné par App Store Connect>
       ios: null,
-      // https://play.google.com/store/apps/details?id=com.zolardc.app
-      android: null,
+      android: "https://play.google.com/store/apps/details?id=com.zolardc.app",
     },
   },
   {
